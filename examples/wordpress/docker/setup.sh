@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Idempotent: safe to re-run. Executed inside the wp-cli container.
+set -euo pipefail
+
+cd /var/www/html
+URL="${WP_URL:-http://localhost:8888}"
+
+echo "› waiting for WordPress files"
+for _ in $(seq 1 60); do [ -f wp-config.php ] && break; sleep 2; done
+[ -f wp-config.php ] || { echo "wp-config.php never appeared"; exit 1; }
+
+if ! wp core is-installed 2>/dev/null; then
+  echo "› installing WordPress"
+  wp core install --url="$URL" --title="Kenya Locations Dev" \
+    --admin_user=admin --admin_password=admin --admin_email=admin@example.test --skip-email
+fi
+
+wp option update home "$URL" >/dev/null
+wp option update siteurl "$URL" >/dev/null
+printf 'apache_modules:\n  - mod_rewrite\n' > /tmp/wp-cli.yml
+export WP_CLI_CONFIG_PATH=/tmp/wp-cli.yml
+wp rewrite structure '/%postname%/' --hard >/dev/null
+
+echo "› WooCommerce"
+wp plugin is-installed woocommerce || wp plugin install woocommerce
+wp plugin is-active woocommerce || wp plugin activate woocommerce
+
+echo "› store defaults (Kenya, KES, COD)"
+wp option update woocommerce_default_country "KE:KE30"   # Nairobi
+wp option update woocommerce_currency KES
+wp option update woocommerce_allowed_countries specific
+wp option update woocommerce_specific_allowed_countries '["KE"]' --format=json
+wp option update woocommerce_calc_taxes no
+wp option update woocommerce_cod_settings '{"enabled":"yes","title":"Cash on delivery"}' --format=json
+wp option update woocommerce_onboarding_profile '{"skipped":true}' --format=json >/dev/null || true
+wp option update woocommerce_task_list_hidden yes >/dev/null 2>&1 || true
+
+wp option update woocommerce_coming_soon no >/dev/null
+wp option update woocommerce_store_pages_only no >/dev/null
+echo "› sample product"
+if [ -z "$(wp post list --post_type=product --name=sample-product --format=ids)" ]; then
+  wp wc product create --name="Sample product" --slug=sample-product --type=simple \
+    --regular_price=1000 --status=publish --user=admin >/dev/null
+fi
+
+echo "› classic checkout page (/classic-checkout/)"
+if [ -z "$(wp post list --post_type=page --name=classic-checkout --format=ids)" ]; then
+  wp post create --post_type=page --post_status=publish --post_title="Classic checkout" \
+    --post_name=classic-checkout --post_content='[woocommerce_checkout]' >/dev/null
+fi
+
+echo "› Kenya Locations plugin"
+if [ ! -f wp-content/plugins/kenya-locations/vendor/autoload.php ]; then
+  echo "  vendor/ missing — run: composer dev:deps"; exit 1
+fi
+wp plugin is-active kenya-locations || wp plugin activate kenya-locations
+
+echo
+echo "✔ Ready: $URL  (admin / admin → $URL/wp-admin)"
+echo "  Shop: $URL/shop   Checkout: $URL/checkout   REST: $URL/wp-json/kenya-locations/v1/counties"

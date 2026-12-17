@@ -28,7 +28,16 @@
   },
   "scripts": {
     "test": "phpunit",
-    "zip": "php scripts/build-zip.php"
+    "zip": "php scripts/build-zip.php",
+    "dev:deps": "docker compose -f docker/compose.yml run --rm composer install --no-interaction",
+    "dev:up": [
+      "@dev:deps",
+      "docker compose -f docker/compose.yml up -d --wait db wordpress",
+      "docker compose -f docker/compose.yml run --rm setup"
+    ],
+    "dev:down": "docker compose -f docker/compose.yml down",
+    "dev:reset": "docker compose -f docker/compose.yml down -v",
+    "dev:logs": "docker compose -f docker/compose.yml logs -f wordpress"
   },
   "config": {
     "sort-packages": true
