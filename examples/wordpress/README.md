@@ -13,9 +13,10 @@ This is **not** on WordPress.org. GitHub releases attach a self-contained zip (`
 - Shortcode `[kenya_location]`
 - Metabox on posts and pages (county code + locality / area names)
 - WooCommerce **Store Address** (Settings → General): locality + area under Country / State
-- WooCommerce checkout: County → Location → Area when the country is Kenya (WooCommerce State is hidden)
+- WooCommerce **Checkout block**: State is the county, and a Location and Area select appear for it (WooCommerce's additional checkout fields, no JavaScript build). Shown on the order confirmation page too.
+- WooCommerce classic checkout (`[woocommerce_checkout]`): County → Location → Area when the country is Kenya (WooCommerce State is hidden)
 
-The Checkout block is replaced with `[woocommerce_checkout]` on the storefront so Locality / Area appear without editing the page. Filter `kenya_locations_replace_checkout_block` to disable that. Electoral constituency/ward fields are not used here.
+The Checkout block is no longer replaced with the classic checkout. In the block, Area lists every area in the county (labelled with its locality), because WooCommerce select options are static; mismatched pairs are dropped on the server. Electoral constituency/ward fields are not used here.
 
 WooCommerce stores Kenya counties as `KE01`…`KE47`, which are **not** IEBC codes. The script reads the state **label** (the county name) when loading localities.
 
@@ -51,6 +52,33 @@ $areas = kenya_locations()->areasInLocality('Karen', 'Nairobi');
 Post meta keys: `_kenya_county`, `_kenya_county_name`, `_kenya_locality`, `_kenya_area`.
 
 Store address options: `woocommerce_store_locality`, `woocommerce_store_area`. These appear on **WooCommerce → Settings → General** when Country / State is Kenya.
+
+## Local WordPress + WooCommerce (Docker)
+
+A throwaway stack in [`docker/`](docker/) for manual and exploratory testing. Needs Docker and Composer on the host.
+
+```bash
+cd examples/wordpress
+composer dev:up      # installs deps, starts WordPress 7 + MariaDB, seeds WooCommerce
+composer dev:down    # stop (data kept)
+composer dev:reset   # stop and wipe the DB and WordPress volumes
+composer dev:logs    # tail the WordPress container
+```
+
+Then open <http://localhost:8888> (admin: `admin` / `admin`). Set `WP_PORT` to change the port. The store is seeded for Kenya (KES, cash on delivery, Kenya only) with one product, so add it to the cart and go to `/checkout`.
+
+The plugin folder is bind-mounted, so edits on the host show up on reload. `composer dev:up` is idempotent. Dev only: the credentials are public and the site is bound to `127.0.0.1`.
+
+### End-to-end tests
+
+Playwright tests in [`e2e/`](e2e/) drive the running stack: REST, block checkout, classic checkout (`/classic-checkout/`, seeded by `composer dev:up`) and the admin order screen. CI runs them as **WordPress example — E2E**.
+
+```bash
+composer dev:up
+cd e2e && npm ci && npx playwright install chromium && npm test
+```
+
+Tests place real orders in the dev store; `composer dev:reset` clears them.
 
 ## Use the published package instead
 

@@ -1,0 +1,84 @@
+# Local WordPress + WooCommerce for testing the Kenya Locations plugin.
+# Run via `composer dev:up` (see ../README.md). Dev-only: credentials below are throwaway.
+name: kenya-locations-wp
+
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: wordpress
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DEBUG: "1"
+  WORDPRESS_CONFIG_EXTRA: |
+    define('WP_DEBUG_LOG', true);
+    define('WP_DEBUG_DISPLAY', false);
+    define('WP_ENVIRONMENT_TYPE', 'local');
+    define('FS_METHOD', 'direct');
+
+x-wp-mounts: &wp-mounts
+  - wp:/var/www/html
+  # Live plugin source (edit on the host, reload in the browser).
+  - ./php.ini:/usr/local/etc/php/conf.d/zz-dev.ini:ro
+  - ..:/var/www/html/wp-content/plugins/kenya-locations
+  # composer's path repo symlinks vendor/davidamunga/kenya-locations to
+  # ../../../../packages/php; this mount makes that relative link resolve in-container.
+  - ../../../packages/php:/var/www/html/wp-content/packages/php:ro
+
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on:
+      db: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:${WP_PORT:-8888}:80"
+    environment: *wp-env
+    volumes: *wp-mounts
+
+  # One-shot: install core + WooCommerce, seed a Kenya store, activate the plugin.
+  setup:
+    image: wordpress:cli-php8.3
+    profiles: ["setup"]
+    depends_on:
+      db: { condition: service_healthy }
+      wordpress: { condition: service_started }
+    user: "33:33"
+    environment:
+      <<: *wp-env
+      WP_URL: http://localhost:${WP_PORT:-8888}
+      HOME: /tmp
+    volumes: *wp-mounts
+    entrypoint: ["bash", "/setup.sh"]
+    configs:
+      - source: setup
+        target: /setup.sh
+
+  # Installs the plugin's composer deps (incl. the path-repo PHP package) in-container.
+  composer:
+    image: composer:2
+    profiles: ["tools"]
+    working_dir: /repo/examples/wordpress
+    volumes:
+      - ../../..:/repo
+    entrypoint: ["composer"]
+
+configs:
+  setup:
+    file: ./setup.sh
+
+volumes:
+  db:
+  wp:

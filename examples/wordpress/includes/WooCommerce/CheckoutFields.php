@@ -9,11 +9,14 @@ use KenyaLocationsExample\Plugin;
 use KenyaLocationsExample\Selection;
 use WC_Order;
 
+/**
+ * Classic (shortcode) checkout: County → Location → Area as one cascading field.
+ * The Checkout block is handled by BlockCheckoutFields.
+ */
 final class CheckoutFields
 {
     public static function boot(): void
     {
-        add_filter('render_block_woocommerce/checkout', [self::class, 'renderClassicInsteadOfBlock'], 5, 2);
         add_action('woocommerce_after_checkout_billing_form', [self::class, 'billing']);
         add_action('woocommerce_after_checkout_shipping_form', [self::class, 'shipping']);
         add_action('woocommerce_checkout_create_order', [self::class, 'saveOrder']);
@@ -21,37 +24,6 @@ final class CheckoutFields
         add_action('woocommerce_admin_order_data_after_shipping_address', [self::class, 'adminShipping']);
         add_filter('woocommerce_email_order_meta_fields', [self::class, 'emailFields'], 10, 3);
         add_action('woocommerce_order_details_after_customer_details', [self::class, 'orderDetails']);
-    }
-
-    /**
-     * The Checkout block never fires woocommerce_after_checkout_billing_form.
-     * On the storefront, render the classic shortcode instead so Locality / Area
-     * appear without editing the page.
-     *
-     * @param array<string, mixed> $block
-     */
-    public static function renderClassicInsteadOfBlock(string $content, array $block = []): string
-    {
-        unset($block);
-
-        if (!self::shouldReplaceCheckoutBlock('woocommerce/checkout', self::isFrontendCheckout())) {
-            return $content;
-        }
-
-        if (!apply_filters('kenya_locations_replace_checkout_block', true)) {
-            return $content;
-        }
-
-        Plugin::enqueueAssets();
-
-        return '<div class="kenya-locations-classic-checkout woocommerce">'
-            . do_shortcode('[woocommerce_checkout]')
-            . '</div>';
-    }
-
-    public static function shouldReplaceCheckoutBlock(string $blockName, bool $isFrontendCheckout): bool
-    {
-        return $isFrontendCheckout && $blockName === 'woocommerce/checkout';
     }
 
     public static function billing(): void
@@ -239,19 +211,6 @@ final class CheckoutFields
     private static function isCheckout(): bool
     {
         return function_exists('is_checkout') && is_checkout();
-    }
-
-    private static function isFrontendCheckout(): bool
-    {
-        if (is_admin() && !wp_doing_ajax()) {
-            return false;
-        }
-
-        if (!function_exists('is_checkout') || !is_checkout()) {
-            return false;
-        }
-
-        return !function_exists('is_wc_endpoint_url') || !is_wc_endpoint_url();
     }
 
     private static function selectionFromPost(string $field, string $state): Selection

@@ -37,7 +37,8 @@ Do not unzip only the inner files into `plugins/`. WordPress expects one plugin 
 == After you activate ==
 
 * **Store address:** WooCommerce → Settings → General. Keep Country / State as Kenya, then set Locality and Area.
-* **Checkout:** Country must be Kenya. County, Location, and Area cascade; WooCommerce’s State field is hidden for Kenya. The Checkout block is swapped for classic checkout on the storefront.
+* **Checkout block:** State is the county. Location and Area selects appear for the chosen county and are saved to the order.
+* **Classic checkout:** Country must be Kenya. County, Location, and Area cascade; WooCommerce’s State field is hidden for Kenya.
 * **Content:** edit a post or page for the Kenya location metabox, or add `[kenya_location]`.
 
 == Frequently Asked Questions ==
@@ -50,9 +51,9 @@ Not yet. Install from the GitHub release zip.
 
 No. The release zip already contains `vendor/`.
 
-= Do I need to replace the Checkout block? =
+= Does it work with the Checkout block? =
 
-No. On the storefront the plugin renders classic checkout so Locality and Area appear. The editor still shows the Checkout block.
+Yes. The plugin adds Location and Area fields to the Checkout block using WooCommerce’s additional checkout fields. The classic checkout is supported as well.
 
 = Why is Nairobi listed as “Nairobi County”? =
 
@@ -78,7 +79,7 @@ That label comes from WooCommerce’s Kenya states. The plugin maps it to the Na
 
 = 0.1.3 =
 
-* Checkout block pages show County, Location, and Area without replacing the block by hand.
+* Checkout block pages show Location and Area for the chosen county.
 
 = 0.1.2 =
 

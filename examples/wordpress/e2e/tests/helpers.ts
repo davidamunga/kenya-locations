@@ -1,0 +1,23 @@
+import { expect, type Page } from "@playwright/test";
+
+/** Adds the seeded "Sample product" to a fresh cart. */
+export async function addSampleProductToCart(page: Page): Promise<void> {
+  await page.context().clearCookies();
+  await page.goto("/product/sample-product/");
+  await page.locator('button[name="add-to-cart"], .single_add_to_cart_button').first().click();
+  await expect(page.locator("body")).toContainText(/added to your cart|View cart/i, { timeout: 15_000 });
+}
+
+export async function adminLogin(page: Page): Promise<void> {
+  await page.goto("/wp-login.php");
+  await page.fill("#user_login", "admin");
+  await page.fill("#user_pass", "admin");
+  await page.click("#wp-submit");
+  await expect(page).toHaveURL(/wp-admin/);
+}
+
+export function orderIdFrom(url: string): string {
+  const match = url.match(/order-received\/(\d+)/);
+  if (!match) throw new Error(`Not an order-received URL: ${url}`);
+  return match[1];
+}
