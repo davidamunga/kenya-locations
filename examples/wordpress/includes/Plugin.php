@@ -7,6 +7,7 @@ namespace KenyaLocationsExample;
 use KenyaLocationsExample\Admin\LocationMetabox;
 use KenyaLocationsExample\Fields\CascadingSelect;
 use KenyaLocationsExample\Rest\LocationsController;
+use KenyaLocationsExample\WooCommerce\BlockCheckoutFields;
 use KenyaLocationsExample\WooCommerce\CheckoutFields;
 use KenyaLocationsExample\WooCommerce\StoreAddress;
 
@@ -26,6 +27,7 @@ final class Plugin
         add_action('wp_enqueue_scripts', [self::class, 'registerAssets']);
         add_action('admin_enqueue_scripts', [self::class, 'registerAssets']);
         CheckoutFields::boot();
+        BlockCheckoutFields::boot();
         StoreAddress::boot();
     }
 

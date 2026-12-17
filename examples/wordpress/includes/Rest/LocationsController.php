@@ -138,8 +138,12 @@ final class LocationsController
         return new WP_REST_Response(Serializer::county($county));
     }
 
-    public function constituenciesInCounty(WP_REST_Request $request): WP_REST_Response
+    public function constituenciesInCounty(WP_REST_Request $request): WP_REST_Response|WP_Error
     {
+        if (Plugin::query()->county((string) $request['county']) === null) {
+            return new WP_Error('kenya_locations_not_found', 'County not found.', ['status' => 404]);
+        }
+
         return new WP_REST_Response(array_map(
             Serializer::constituency(...),
             Plugin::query()->constituenciesInCounty((string) $request['county']),
@@ -154,8 +158,12 @@ final class LocationsController
         ));
     }
 
-    public function localitiesInCounty(WP_REST_Request $request): WP_REST_Response
+    public function localitiesInCounty(WP_REST_Request $request): WP_REST_Response|WP_Error
     {
+        if (Plugin::query()->county((string) $request['county']) === null) {
+            return new WP_Error('kenya_locations_not_found', 'County not found.', ['status' => 404]);
+        }
+
         return new WP_REST_Response(array_map(
             Serializer::locality(...),
             Plugin::query()->localitiesInCounty((string) $request['county']),
