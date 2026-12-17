@@ -1,5 +1,11 @@
 # kenya-locations-react
 
+## 0.10.5
+
+### Patch Changes
+
+- Uses `kenya-locations` 0.12.1.
+
 ## 0.10.4
 
 ### Patch Changes
