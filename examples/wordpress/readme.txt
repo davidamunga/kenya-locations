@@ -5,7 +5,7 @@ Tags: kenya, counties, localities, areas, woocommerce
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.2
-Stable tag: 0.1.7
+Stable tag: 0.2.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -64,6 +64,14 @@ Add **Delivery by location** to a shipping zone and list one rule per line, for 
 That label comes from WooCommerce’s Kenya states. The plugin maps it to the Nairobi county in the shared dataset.
 
 == Changelog ==
+
+= 0.2.0 =
+
+* New shipping method **Delivery by location**: set delivery rates per county, locality, or area. The most specific rule wins; a rule can be free or unavailable.
+* The Checkout block now works natively: State is the county, and Location and Area appear for it. Both show on the order confirmation page.
+* The Checkout block is no longer swapped for classic checkout, and the `kenya_locations_replace_checkout_block` filter is gone.
+* Classic checkout updates totals when the county, location, or area changes.
+* REST: an unknown county returns 404 on the localities and constituencies routes.
 
 = 0.1.7 =
 
