@@ -21,6 +21,7 @@ This plugin ships a copy of `davidamunga/kenya-locations`. It does not copy the 
 * WooCommerce → Settings → General → Store Address: Locality and Area
 * WooCommerce Checkout block: State is the county; Location and Area appear for it
 * WooCommerce classic checkout: County, Location, and Area when the country is Kenya
+* WooCommerce My Account: County, Location, and Area on saved billing and shipping addresses, reused at checkout
 * WooCommerce shipping method **Delivery by location**: rates per county, locality, or area
 
 == Installation ==
@@ -54,6 +55,14 @@ No. The release zip already contains `vendor/`.
 = Does it work with the Checkout block? =
 
 Yes. The plugin adds Location and Area fields to the Checkout block using WooCommerce’s additional checkout fields. The classic checkout is supported as well.
+
+= Which WooCommerce versions does the Checkout block support? =
+
+The Location and Area fields use WooCommerce's additional checkout fields, so they need WooCommerce 8.9 or later. The plugin is tested on the latest WooCommerce and on 9.9.
+
+= Do addresses saved by earlier versions keep their Location and Area? =
+
+Yes. Version 0.2.0 stored one pair of fields per county for the Checkout block, and the plugin still reads those.
 
 = How do I charge delivery by place? =
 

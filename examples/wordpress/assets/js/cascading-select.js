@@ -169,7 +169,8 @@
     root.hidden = hide;
   }
 
-  function loadAreas(root) {
+  // `keep` is the Area to restore when the caller emptied the list while reloading Locations.
+  function loadAreas(root, keep) {
     var locality = root.querySelector("[data-kenya-field=locality]");
     var area = root.querySelector("[data-kenya-field=area]");
     var key = locality ? locality.value : "";
@@ -178,15 +179,18 @@
       updatePath(root);
       return;
     }
-    var selected = consumeSelected(area);
+    var selected = consumeSelected(area) || keep || "";
+    var requested = area ? area.value : "";
     var county = countyKey(root);
     var path = "/localities/" + encodeURIComponent(key) + "/areas";
     if (county) {
       path += "?county=" + encodeURIComponent(county);
     }
     fetchJson(root, path).then(function (items) {
-      fill(area, items, selected);
+      // Keep a choice made while the request was in flight over the one saved on the page.
+      fill(area, items, area && area.value !== requested ? area.value : selected);
       updatePath(root);
+      priceRestoredPlace(root);
     });
   }
 
@@ -194,6 +198,10 @@
     var locality = root.querySelector("[data-kenya-field=locality]");
     var area = root.querySelector("[data-kenya-field=area]");
     var key = countyKey(root);
+    // WooCommerce triggers setup more than once on a page with a saved address. Remember the
+    // Location and Area before the lists are emptied, so a reload that changes nothing keeps them.
+    var keptLocality = locality ? locality.getAttribute("data-selected") || locality.value : "";
+    var keptArea = area ? area.getAttribute("data-selected") || area.value : "";
     fill(area, [], "");
     if (!key) {
       fill(locality, [], "");
@@ -201,14 +209,16 @@
       return;
     }
     var selected = consumeSelected(locality);
+    var requested = locality ? locality.value : "";
     fetchJson(
       root,
       "/counties/" + encodeURIComponent(key) + "/localities",
     ).then(function (items) {
-      fill(locality, items, selected);
+      // Keep a choice made while the request was in flight over the one saved on the page.
+      fill(locality, items, locality && locality.value !== requested ? locality.value : selected);
       updatePath(root);
       if (locality && locality.value) {
-        loadAreas(root);
+        loadAreas(root, locality.value === keptLocality ? keptArea : "");
       }
     });
   }
@@ -238,6 +248,17 @@
 
   var refreshTimer = null;
 
+  // A saved address is restored after the checkout first prices shipping, so price it once more
+  // when the restored place is in. Later changes already refresh through the change handlers.
+  function priceRestoredPlace(root) {
+    var locality = root.querySelector("[data-kenya-field=locality]");
+    if (root.getAttribute("data-kenya-priced") || !locality || !locality.value) {
+      return;
+    }
+    root.setAttribute("data-kenya-priced", "1");
+    requestCheckoutRefresh(root);
+  }
+
   // Classic checkout prices shipping from the posted form, so ask WooCommerce to
   // recalculate when the place changes. Debounced: county, location and area can
   // change in quick succession.
@@ -255,9 +276,49 @@
     }, 250);
   }
 
+  // My Account saves and validates the Checkout block's two fields itself (Location and Area, each
+  // listing every county). Post the choice under the names and values it expects
+  // (`_wc_billing/kenya-locations/locality` = `KE30|Karen`, `.../area` = `KE30|Karen|Hardy`), so a
+  // saved address keeps its Location and Area. The prefix is set only where that applies.
+  function mirrorWooFields(root) {
+    var prefix = root && root.getAttribute("data-kenya-wc-prefix");
+    if (!prefix) {
+      return;
+    }
+    root.querySelectorAll("input[data-kenya-wc]").forEach(function (input) {
+      input.remove();
+    });
+
+    var stateSelector = root.getAttribute("data-kenya-sync-state");
+    var state = stateSelector ? document.querySelector(stateSelector) : null;
+    var county = root.querySelector("[data-kenya-field=county]");
+    var locality = root.querySelector("[data-kenya-field=locality]");
+    var area = root.querySelector("[data-kenya-field=area]");
+    if (!state || !state.value || !county || !county.value || !locality || !locality.value) {
+      return;
+    }
+
+    function add(kind, value) {
+      var input = document.createElement("input");
+      input.type = "hidden";
+      input.setAttribute("data-kenya-wc", "1");
+      input.name = prefix + "kenya-locations/" + kind;
+      input.value = value;
+      root.appendChild(input);
+    }
+
+    add("locality", state.value + "|" + locality.value);
+    if (area && area.value) {
+      add("area", state.value + "|" + locality.value + "|" + area.value);
+    }
+  }
+
   function boot() {
     promoteStoreAddressTable();
-    document.querySelectorAll("[data-kenya-locations]").forEach(refresh);
+    document.querySelectorAll("[data-kenya-locations]").forEach(function (root) {
+      refresh(root);
+      mirrorWooFields(root);
+    });
   }
 
   document.addEventListener("change", function (event) {
@@ -271,17 +332,20 @@
       loadLocalities(root);
       syncCountyToWooState(root);
       updatePath(root);
+      mirrorWooFields(root);
       requestCheckoutRefresh(root);
       return;
     }
     if (root && target.matches("[data-kenya-field=locality]")) {
       loadAreas(root);
       updatePath(root);
+      mirrorWooFields(root);
       requestCheckoutRefresh(root);
       return;
     }
     if (root && target.matches("[data-kenya-field=area]")) {
       updatePath(root);
+      mirrorWooFields(root);
       requestCheckoutRefresh(root);
       return;
     }

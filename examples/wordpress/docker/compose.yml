@@ -22,6 +22,8 @@ x-wp-mounts: &wp-mounts
   # composer's path repo symlinks vendor/davidamunga/kenya-locations to
   # ../../../../packages/php; this mount makes that relative link resolve in-container.
   - ../../../packages/php:/var/www/html/wp-content/packages/php:ro
+  # Sends all email to the mailpit service.
+  - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
 
 services:
   db:
@@ -39,10 +41,18 @@ services:
       timeout: 5s
       retries: 20
 
+  # Catches outgoing email (order confirmations): inbox and API on http://localhost:8025.
+  mailpit:
+    image: axllent/mailpit:v1
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+
+  # WP_IMAGE picks the WordPress version, e.g. WP_IMAGE=wordpress:6.8-php8.3-apache.
   wordpress:
-    image: wordpress:php8.3-apache
+    image: ${WP_IMAGE:-wordpress:php8.3-apache}
     depends_on:
       db: { condition: service_healthy }
+      mailpit: { condition: service_started }
     ports:
       - "127.0.0.1:${WP_PORT:-8888}:80"
     environment: *wp-env
@@ -59,6 +69,8 @@ services:
     environment:
       <<: *wp-env
       WP_URL: http://localhost:${WP_PORT:-8888}
+      # WooCommerce version to install, e.g. WC_VERSION=9.9.5. Empty means the latest.
+      WC_VERSION: ${WC_VERSION:-}
       HOME: /tmp
     volumes: *wp-mounts
     entrypoint: ["bash", "/setup.sh"]

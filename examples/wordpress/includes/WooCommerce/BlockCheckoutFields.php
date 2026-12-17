@@ -24,8 +24,15 @@ final class BlockCheckoutFields
     {
         add_action('woocommerce_init', [self::class, 'register']);
         add_action('woocommerce_store_api_checkout_update_order_meta', [self::class, 'mirrorToOrder']);
+        add_action('wp_enqueue_scripts', [self::class, 'enqueueFilter']);
     }
 
+    /**
+     * Two fields, one Location and one Area, each listing every county's options. A pair per
+     * county (94 fields) made placing an order time out on WooCommerce older than 11.2. The
+     * browser narrows the lists to the chosen State (block-location-filter.js); the server only
+     * keeps a Location or Area that belongs to the State, so a wrong pair is dropped.
+     */
     public static function register(): void
     {
         if (!function_exists('woocommerce_register_additional_checkout_field')) {
@@ -33,76 +40,82 @@ final class BlockCheckoutFields
         }
 
         $query = Plugin::query();
-
+        $localities = [];
+        $areas = [];
         foreach ($query->counties() as $county) {
             $state = self::stateCode($county->code);
             if ($state === null) {
                 continue;
             }
-
-            $localities = $query->localitiesInCounty($county->code);
-            if ($localities === []) {
-                continue;
-            }
-
-            $inCounty = self::visibleWhenState($state);
-
-            woocommerce_register_additional_checkout_field([
-                'id' => self::fieldId('locality', $county->code),
-                'label' => __('Location', 'kenya-locations'),
-                'location' => 'address',
-                'type' => 'select',
-                'options' => array_map(
-                    static fn ($l) => ['value' => $l->name, 'label' => $l->name],
-                    $localities,
-                ),
-                'required' => $inCounty,
-                'hidden' => ['not' => $inCounty] + ['type' => 'object'],
-            ]);
-
-            $areas = [];
-            foreach ($localities as $locality) {
+            foreach ($query->localitiesInCounty($county->code) as $locality) {
+                $localities[] = [
+                    'value' => CustomerLocationMeta::encodeLocality($state, $locality->name),
+                    'label' => $locality->name,
+                ];
                 foreach ($query->areasInLocality($locality->name, $county->code) as $area) {
                     $areas[] = [
-                        'value' => $locality->name . '|' . $area->name,
+                        'value' => CustomerLocationMeta::encodeArea($state, $locality->name, $area->name),
                         'label' => $area->name . ' (' . $locality->name . ')',
                     ];
                 }
             }
-
-            if ($areas !== []) {
-                woocommerce_register_additional_checkout_field([
-                    'id' => self::fieldId('area', $county->code),
-                    'label' => __('Area', 'kenya-locations'),
-                    'location' => 'address',
-                    'type' => 'select',
-                    'options' => $areas,
-                    'required' => false,
-                    'hidden' => ['not' => $inCounty] + ['type' => 'object'],
-                ]);
-            }
         }
+
+        $inKenya = self::visibleInKenya();
+
+        woocommerce_register_additional_checkout_field([
+            'id' => self::NS . '/locality',
+            'label' => __('Location', 'kenya-locations'),
+            'location' => 'address',
+            'type' => 'select',
+            'options' => $localities,
+            'required' => $inKenya,
+            'hidden' => ['not' => $inKenya] + ['type' => 'object'],
+        ]);
+
+        woocommerce_register_additional_checkout_field([
+            'id' => self::NS . '/area',
+            'label' => __('Area', 'kenya-locations'),
+            'location' => 'address',
+            'type' => 'select',
+            'options' => $areas,
+            'required' => false,
+            'hidden' => ['not' => $inKenya] + ['type' => 'object'],
+        ]);
+    }
+
+    public static function enqueueFilter(): void
+    {
+        if (!function_exists('is_checkout') || !is_checkout()) {
+            return;
+        }
+
+        wp_enqueue_script(
+            'kenya-locations-block-filter',
+            Plugin::url('assets') . '/js/block-location-filter.js',
+            [],
+            Plugin::VERSION,
+            true,
+        );
     }
 
     public static function mirrorToOrder(WC_Order $order): void
     {
         foreach (['billing', 'shipping'] as $group) {
-            $state = $group === 'billing' ? $order->get_billing_state() : $order->get_shipping_state();
-            $county = self::countyFromState((string) $state);
+            $state = (string) ($group === 'billing' ? $order->get_billing_state() : $order->get_shipping_state());
+            $county = self::countyFromState($state);
             if ($county === null) {
                 continue;
             }
 
-            $prefix = '_wc_' . $group . '/';
-            $locality = $order->get_meta($prefix . self::fieldId('locality', $county));
-            $areaRaw = $order->get_meta($prefix . self::fieldId('area', $county));
-            $area = is_string($areaRaw) && str_contains($areaRaw, '|') ? explode('|', $areaRaw, 2)[1] : null;
+            $meta = [];
+            foreach (['locality', 'area'] as $kind) {
+                $key = CustomerLocationMeta::key($group, $kind);
+                $meta[$key] = $order->get_meta($key);
+            }
+            [$locality, $area] = CustomerLocationMeta::read($meta, $group, $county, $state);
 
-            $selection = Selection::fromNames(
-                $county,
-                is_string($locality) && $locality !== '' ? $locality : null,
-                $area,
-            );
+            $selection = Selection::fromNames($county, $locality, $area);
 
             $metaPrefix = $group === 'shipping' ? '_kenya_shipping' : '_kenya';
             foreach ([
@@ -117,8 +130,7 @@ final class BlockCheckoutFields
             }
         }
 
-        // One field per county is registered, so WooCommerce stores an (empty) row for
-        // each. Keep only the values that were actually chosen.
+        // A field left empty is stored as an empty row; keep only what was chosen.
         foreach ($order->get_meta_data() as $meta) {
             if (
                 str_contains((string) $meta->key, '/' . self::NS . '/')
@@ -131,13 +143,8 @@ final class BlockCheckoutFields
         $order->save();
     }
 
-    public static function fieldId(string $kind, string $countyCode): string
-    {
-        return self::NS . '/' . $kind . '-' . $countyCode;
-    }
-
-    /** @return array<string, mixed> JSON-schema: country is KE and state is $state. */
-    public static function visibleWhenState(string $state): array
+    /** @return array<string, mixed> JSON-schema: the address country is Kenya. */
+    public static function visibleInKenya(): array
     {
         return [
             'type' => 'object',
@@ -149,9 +156,8 @@ final class BlockCheckoutFields
                             'type' => 'object',
                             'properties' => [
                                 'country' => ['const' => 'KE'],
-                                'state' => ['const' => $state],
                             ],
-                            'required' => ['country', 'state'],
+                            'required' => ['country'],
                         ],
                     ],
                 ],
