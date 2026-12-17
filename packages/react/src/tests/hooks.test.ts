@@ -141,9 +141,9 @@ describe("useSubCountiesInCounty", () => {
 });
 
 describe("useLocalities", () => {
-  it("returns all 917 localities", () => {
+  it("returns all 938 localities", () => {
     const { result } = renderHook(() => useLocalities());
-    expect(result.current).toHaveLength(917);
+    expect(result.current).toHaveLength(938);
   });
 });
 
@@ -168,9 +168,9 @@ describe("useLocality", () => {
 });
 
 describe("useAreas", () => {
-  it("returns all 1829 areas", () => {
+  it("returns all 2000 areas", () => {
     const { result } = renderHook(() => useAreas());
-    expect(result.current).toHaveLength(1829);
+    expect(result.current).toHaveLength(2000);
   });
 });
 
