@@ -22,7 +22,7 @@ export WP_CLI_CONFIG_PATH=/tmp/wp-cli.yml
 wp rewrite structure '/%postname%/' --hard >/dev/null
 
 echo "› WooCommerce"
-wp plugin is-installed woocommerce || wp plugin install woocommerce
+wp plugin is-installed woocommerce || wp plugin install woocommerce ${WC_VERSION:+--version="$WC_VERSION"}
 wp plugin is-active woocommerce || wp plugin activate woocommerce
 # WooCommerce queues an onboarding redirect on activation. WP-CLI loads the admin
 # context for plugin commands, hits that redirect and exits 0 without running the
@@ -86,6 +86,8 @@ update_option("woocommerce_kenya_locations_" . $id . "_settings", [
 ]);
 echo "  created zone " . $zone->get_id() . " with method instance " . $id . "\n";
 '
+
+echo "› versions: WordPress $(wp core version), WooCommerce $(wp plugin get woocommerce --field=version), PHP $(php -r 'echo PHP_VERSION;')"
 
 echo "› sample customer (shopper / shopper, dev only)"
 wp user get shopper >/dev/null 2>&1 \

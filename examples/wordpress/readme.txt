@@ -56,6 +56,10 @@ No. The release zip already contains `vendor/`.
 
 Yes. The plugin adds Location and Area fields to the Checkout block using WooCommerce’s additional checkout fields. The classic checkout is supported as well.
 
+= Which WooCommerce versions does the Checkout block support? =
+
+The Location and Area fields in the Checkout block need WooCommerce 11.2.0 or later. On older versions the block checkout works but without those two fields, because WooCommerce 11.1 and older take too long to process them when an order is placed. The classic checkout, the REST API and delivery by county work on older versions too.
+
 = How do I charge delivery by place? =
 
 Add **Delivery by location** to a shipping zone and list one rule per line, for example `county: Nairobi = 300`, `locality: Karen = 250` or `area: Karen/Hardy = free`. The most specific rule wins. Use `free` or `unavailable` instead of a number where needed.

@@ -20,6 +20,14 @@ final class BlockCheckoutFields
 {
     public const NS = 'kenya-locations';
 
+    /**
+     * The oldest WooCommerce whose Store API copes with the 94 fields (one Location and one Area
+     * per county). On 11.1.3 and older, placing an order runs past PHP's 30 second limit and fails
+     * with a 500; from 11.2.0 it takes about 3 seconds. Older versions keep a working Checkout
+     * block, without these fields.
+     */
+    public const MIN_WC_VERSION = '11.2.0';
+
     public static function boot(): void
     {
         add_action('woocommerce_init', [self::class, 'register']);
@@ -43,9 +51,29 @@ final class BlockCheckoutFields
         );
     }
 
+    /** Whether this WooCommerce version can carry the fields without timing out at checkout. */
+    public static function isSupported(?string $wooCommerceVersion): bool
+    {
+        return $wooCommerceVersion !== null && version_compare($wooCommerceVersion, self::MIN_WC_VERSION, '>=');
+    }
+
     public static function register(): void
     {
         if (!function_exists('woocommerce_register_additional_checkout_field')) {
+            return;
+        }
+
+        /**
+         * Filters whether the Checkout block gets the Location and Area fields. By default only on
+         * WooCommerce 11.2.0 and later; older versions time out placing an order with them.
+         *
+         * @param bool $supported
+         */
+        $supported = (bool) apply_filters(
+            'kenya_locations_register_block_fields',
+            self::isSupported(defined('WC_VERSION') ? (string) WC_VERSION : null),
+        );
+        if (!$supported) {
             return;
         }
 

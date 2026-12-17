@@ -88,9 +88,28 @@ Then open <http://localhost:8888> (admin: `admin` / `admin`). Set `WP_PORT` to c
 
 The plugin folder is bind-mounted, so edits on the host show up on reload. `composer dev:up` is idempotent. Dev only: the credentials are public and the site is bound to `127.0.0.1`.
 
+**Email** goes to [Mailpit](https://mailpit.axllent.org/) instead of the internet: open <http://localhost:8025> (`MAILPIT_PORT` to change it) to read order confirmations.
+
+**Other versions.** `WP_IMAGE` picks the WordPress image and `WC_VERSION` the WooCommerce release, for example:
+
+```bash
+WP_IMAGE=wordpress:6.8-php8.3-apache WC_VERSION=9.9.8 composer dev:up
+```
+
+Use `composer dev:reset` first when switching, and a different `WP_PORT` (with `docker compose -p <name>`) to run two stacks side by side. `composer dev:up` prints the versions it ended up with.
+
+### Which WooCommerce versions
+
+| WooCommerce | Classic checkout, REST, shipping | Checkout block |
+|---|---|---|
+| 11.2.0 and later | yes | County, Location and Area fields |
+| older (tested on 9.9) | yes | works, but without the Location and Area fields |
+
+The Checkout block's Location and Area fields are one pair per county (94 fields). WooCommerce 11.1.3 and older take longer than PHP's 30 second limit to process them when an order is placed, which fails the order with a 500, so the plugin only registers them from 11.2.0 (`BlockCheckoutFields::MIN_WC_VERSION`). The filter `kenya_locations_register_block_fields` overrides that. CI runs the latest versions and a WordPress 6.8 + WooCommerce 9.9 cell that checks the block checkout still sells without the fields.
+
 ### End-to-end tests
 
-Playwright tests in [`e2e/`](e2e/) drive the running stack: REST, block checkout, classic checkout (`/classic-checkout/`, seeded by `composer dev:up`) and the admin order screen. CI runs them as **WordPress example — E2E**.
+Playwright tests in [`e2e/`](e2e/) drive the running stack: REST, block checkout, classic checkout (`/classic-checkout/`, seeded by `composer dev:up`), the admin order screen and the order email (read from Mailpit). CI runs them as **WordPress example — E2E**.
 
 ```bash
 composer dev:up
