@@ -51,7 +51,7 @@ All codes are zero-padded strings. Field names are `snake_case`.
 
 `name`, `county`, `county_code`. The same locality name can exist in several counties ("Bura", "Makadara"). Stable IDs and ward links are planned for 0.12.
 
-### `area.json` — 1,905 records, key `county_code` + `locality` + `name`
+### `area.json` — 2,000 records, key `county_code` + `locality` + `name`
 
 `name`, `locality`, `county`, `county_code`.
 

@@ -1,5 +1,575 @@
 [
   {
+    "name": "Kabarnet Town",
+    "locality": "Kabarnet",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kibingor",
+    "locality": "Kabarnet",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kapkoris",
+    "locality": "Kabarnet",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kaptimbor",
+    "locality": "Kabarnet",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Sacho Market",
+    "locality": "Sacho",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kabasis",
+    "locality": "Sacho",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kaptere",
+    "locality": "Sacho",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Tenges Market",
+    "locality": "Tenges",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kimalel",
+    "locality": "Tenges",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Ewalel",
+    "locality": "Ewalel Chapchap",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Chapchap",
+    "locality": "Ewalel Chapchap",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kapropita Market",
+    "locality": "Kapropita",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kaptich",
+    "locality": "Kapropita",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Bartabwa Centre",
+    "locality": "Bartabwa",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kapturo",
+    "locality": "Bartabwa",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kabartonjo",
+    "locality": "Barwessa",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Barwessa Market",
+    "locality": "Barwessa",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kipsaraman",
+    "locality": "Barwessa",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Marigat Town",
+    "locality": "Marigat",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kampi ya Samaki",
+    "locality": "Marigat",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Salabani",
+    "locality": "Marigat",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Loruk",
+    "locality": "Marigat",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Sintaan",
+    "locality": "Marigat",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Mukutani Market",
+    "locality": "Mukutani",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Mochongoi",
+    "locality": "Mukutani",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Mogotio Town",
+    "locality": "Mogotio",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kabimoi",
+    "locality": "Mogotio",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Emining Market",
+    "locality": "Emining",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kiplombe",
+    "locality": "Emining",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kisanana Market",
+    "locality": "Kisanana",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Eldama Ravine Town",
+    "locality": "Ravine",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Maji Mazuri",
+    "locality": "Ravine",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Mumberes",
+    "locality": "Ravine",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Torongo",
+    "locality": "Ravine",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Koibatek Market",
+    "locality": "Koibatek",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Equator",
+    "locality": "Koibatek",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Lembus Forest",
+    "locality": "Lembus",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Poror",
+    "locality": "Lembus",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Lembus Kwen Market",
+    "locality": "Lembus Kwen",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Perkerra",
+    "locality": "Lembus/Perkerra",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Arabal",
+    "locality": "Lembus/Perkerra",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Silale Market",
+    "locality": "Silale",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Kolowa",
+    "locality": "Silale",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Ribkwo",
+    "locality": "Silale",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Churo",
+    "locality": "Churo/Amaya",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Amaya",
+    "locality": "Churo/Amaya",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Loiyamorock",
+    "locality": "Churo/Amaya",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Nginyang",
+    "locality": "Nginyang East",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Chemolingot",
+    "locality": "Nginyang East",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Tirioko",
+    "locality": "Nginyang East",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Tangulbei",
+    "locality": "Nginyang West",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Loiwat",
+    "locality": "Nginyang West",
+    "county": "Baringo",
+    "county_code": "030"
+  },
+  {
+    "name": "Longisa Town",
+    "locality": "Longisa",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kapkwen",
+    "locality": "Longisa",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Mogor",
+    "locality": "Longisa",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Longisa Market",
+    "locality": "Longisa",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Bomet Town",
+    "locality": "Silibwet Township",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Silibwet",
+    "locality": "Silibwet Township",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Tegat",
+    "locality": "Silibwet Township",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Boito Market",
+    "locality": "Boito",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kimulot Centre",
+    "locality": "Boito",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Chebunyo Market",
+    "locality": "Chebunyo",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kapkoros",
+    "locality": "Chebunyo",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Chemagel Market",
+    "locality": "Chemagel",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Chemaner",
+    "locality": "Chemagel",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Embomos Market",
+    "locality": "Embomos",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Mulot",
+    "locality": "Embomos",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kapletundo Market",
+    "locality": "Kapletundo",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Sergutiet",
+    "locality": "Kapletundo",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kembu Market",
+    "locality": "Kembu",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Tulwet",
+    "locality": "Kembu",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kimulot Market",
+    "locality": "Kimulot",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Itembe",
+    "locality": "Kimulot",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kipsonoi Market",
+    "locality": "Kipsonoi",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Chepalungu",
+    "locality": "Kipsonoi",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Merigi Market",
+    "locality": "Merigi",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kapsimotwa",
+    "locality": "Merigi",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Mogogosiek Market",
+    "locality": "Mogogosiek",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kaplong",
+    "locality": "Mogogosiek",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Mutarakwa Market",
+    "locality": "Mutarakwa",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kiptere",
+    "locality": "Mutarakwa",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Ndanai",
+    "locality": "Ndanai/Abosi",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Abosi",
+    "locality": "Ndanai/Abosi",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Ndaraweta Market",
+    "locality": "Ndaraweta",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kipkoigen",
+    "locality": "Ndaraweta",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Nyangores Market",
+    "locality": "Nyangores",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kapkesosio",
+    "locality": "Nyangores",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Sigor Market",
+    "locality": "Sigor",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kaptebengwo",
+    "locality": "Sigor",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Singorwet Market",
+    "locality": "Singorwet",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kapsogut",
+    "locality": "Singorwet",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Siongiroi Town",
+    "locality": "Siongiroi",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Siongiroi Market",
+    "locality": "Siongiroi",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Sotik Highlands",
+    "locality": "Siongiroi",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
+    "name": "Kamureito",
+    "locality": "Siongiroi",
+    "county": "Bomet",
+    "county_code": "036"
+  },
+  {
     "name": "Bokoli Market",
     "locality": "Bokoli",
     "county": "Bungoma",

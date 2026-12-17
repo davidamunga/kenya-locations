@@ -11,9 +11,9 @@ import {
 
 describe("Areas Module", () => {
   describe("getAreas", () => {
-    it("returns all 1905 areas", () => {
+    it("returns all 2000 areas", () => {
       const result = getAreas();
-      expect(result).toHaveLength(1905);
+      expect(result).toHaveLength(2000);
       expect(result[0]).toHaveProperty("name");
       expect(result[0]).toHaveProperty("locality");
       expect(result[0]).toHaveProperty("county");

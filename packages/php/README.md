@@ -4,7 +4,7 @@ Kenyan administrative divisions — counties, sub-counties, constituencies,
 wards, localities, and areas — as a typed PHP 8.2+ Composer library.
 
 **47** counties · **302** sub-counties · **290** constituencies ·
-**1,450** wards · **938** localities · **1,905** areas
+**1,450** wards · **938** localities · **2,000** areas
 
 JSON is loaded lazily from the shared `data/` files and cached for the
 process lifetime. No framework or service container is required.
@@ -109,7 +109,7 @@ foreach ($results as $result) {
 County (47)
 ├── code, name, capital, areaKm2, population2019, region, postalCode, isoCode, aliases
 ├── Locality → Area          (informal addressing: estates, neighbourhoods)
-│   938 localities · 1,905 areas
+│   938 localities · 2,000 areas
 └── Constituency → Ward      (electoral / administrative)
     290 constituencies · 1,450 wards
     └── SubCounty (302)

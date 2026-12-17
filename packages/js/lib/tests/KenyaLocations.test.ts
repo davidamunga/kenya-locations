@@ -165,7 +165,7 @@ describe("KenyaLocations - Main API", () => {
   describe("getAreas", () => {
     it("should return all areas", () => {
       const result = getAreas();
-      expect(result).toHaveLength(1905);
+      expect(result).toHaveLength(2000);
       expect(result[0]).toHaveProperty("name");
       expect(result[0]).toHaveProperty("locality");
       expect(result[0]).toHaveProperty("county");
