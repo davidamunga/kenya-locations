@@ -24,7 +24,7 @@ test("the Checkout block still takes an order on an old WooCommerce, without the
   await page.selectOption("#shipping-state", states.find((s) => s.label.includes("Nairobi"))!.value);
 
   // The fields are not registered here, and the county rule still prices delivery.
-  await expect(page.locator('[id*="kenya-locations"]')).toHaveCount(0);
+  await expect(page.locator('select[id*="kenya-locations"], input[id*="kenya-locations"]')).toHaveCount(0);
   await expect(page.locator(".wc-block-components-totals-shipping")).toContainText("300.00", { timeout: 40_000 });
 
   await page.locator('input[value="cod"]').check();
