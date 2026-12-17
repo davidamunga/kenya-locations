@@ -17,7 +17,7 @@ This is **not** on WordPress.org. GitHub releases attach a self-contained zip (`
 - WooCommerce classic checkout (`[woocommerce_checkout]`): County → Location → Area when the country is Kenya (WooCommerce State is hidden)
 - WooCommerce shipping method **Delivery by location**: rates per county, locality or area (see below)
 
-The Checkout block is no longer replaced with the classic checkout. In the block, Area lists every area in the county (labelled with its locality), because WooCommerce select options are static; mismatched pairs are dropped on the server. Electoral constituency/ward fields are not used here.
+The Checkout block is no longer replaced with the classic checkout. In the block, WooCommerce select options are static, so Area is registered with every area in the county (labelled with its locality). A small script (`assets/js/block-area-filter.js`) hides the ones that belong to other Locations and clears an Area that stops matching; the server still drops mismatched pairs. Electoral constituency/ward fields are not used here.
 
 WooCommerce stores Kenya counties as `KE01`…`KE47`, which are **not** IEBC codes. The script reads the state **label** (the county name) when loading localities.
 
