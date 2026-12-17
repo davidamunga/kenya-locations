@@ -236,6 +236,25 @@
     table.setAttribute("data-kenya-country-from", "#woocommerce_default_country");
   }
 
+  var refreshTimer = null;
+
+  // Classic checkout prices shipping from the posted form, so ask WooCommerce to
+  // recalculate when the place changes. Debounced: county, location and area can
+  // change in quick succession.
+  function requestCheckoutRefresh(root) {
+    if (!root || !root.hasAttribute("data-kenya-sync-state")) {
+      return;
+    }
+    var $ = window.jQuery;
+    if (!$ || !document.querySelector("form.checkout")) {
+      return;
+    }
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(function () {
+      $(document.body).trigger("update_checkout");
+    }, 250);
+  }
+
   function boot() {
     promoteStoreAddressTable();
     document.querySelectorAll("[data-kenya-locations]").forEach(refresh);
@@ -252,15 +271,18 @@
       loadLocalities(root);
       syncCountyToWooState(root);
       updatePath(root);
+      requestCheckoutRefresh(root);
       return;
     }
     if (root && target.matches("[data-kenya-field=locality]")) {
       loadAreas(root);
       updatePath(root);
+      requestCheckoutRefresh(root);
       return;
     }
     if (root && target.matches("[data-kenya-field=area]")) {
       updatePath(root);
+      requestCheckoutRefresh(root);
       return;
     }
 

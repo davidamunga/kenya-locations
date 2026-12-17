@@ -7,13 +7,15 @@ namespace KenyaLocationsExample;
 use KenyaLocationsExample\Admin\LocationMetabox;
 use KenyaLocationsExample\Fields\CascadingSelect;
 use KenyaLocationsExample\Rest\LocationsController;
+use KenyaLocationsExample\Shipping\LocationShippingMethod;
+use KenyaLocationsExample\Shipping\PackageLocation;
 use KenyaLocationsExample\WooCommerce\BlockCheckoutFields;
 use KenyaLocationsExample\WooCommerce\CheckoutFields;
 use KenyaLocationsExample\WooCommerce\StoreAddress;
 
 final class Plugin
 {
-    public const VERSION = '0.1.7';
+    public const VERSION = '0.2.0';
     public const TEXT_DOMAIN = 'kenya-locations';
     public const SCRIPT = 'kenya-locations-cascading';
     public const STYLE = 'kenya-locations-cascading';
@@ -28,7 +30,20 @@ final class Plugin
         add_action('admin_enqueue_scripts', [self::class, 'registerAssets']);
         CheckoutFields::boot();
         BlockCheckoutFields::boot();
+        add_filter('woocommerce_shipping_methods', [self::class, 'registerShippingMethod']);
+        add_filter('woocommerce_cart_shipping_packages', [PackageLocation::class, 'inject']);
         StoreAddress::boot();
+    }
+
+    /**
+     * @param array<string, class-string> $methods
+     * @return array<string, class-string>
+     */
+    public static function registerShippingMethod(array $methods): array
+    {
+        $methods[LocationShippingMethod::ID] = LocationShippingMethod::class;
+
+        return $methods;
     }
 
     public static function dir(): string

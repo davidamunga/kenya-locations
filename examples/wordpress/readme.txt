@@ -5,7 +5,7 @@ Tags: kenya, counties, localities, areas, woocommerce
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.2
-Stable tag: 0.1.7
+Stable tag: 0.2.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -19,9 +19,9 @@ This plugin ships a copy of `davidamunga/kenya-locations`. It does not copy the 
 * Shortcode `[kenya_location]`
 * Post / page metabox
 * WooCommerce → Settings → General → Store Address: Locality and Area
-* WooCommerce checkout: County, Location, and Area when the country is Kenya
-
-The default Checkout **block** is rendered as classic checkout automatically so those fields appear without editing the page.
+* WooCommerce Checkout block: State is the county; Location and Area appear for it
+* WooCommerce classic checkout: County, Location, and Area when the country is Kenya
+* WooCommerce shipping method **Delivery by location**: rates per county, locality, or area
 
 == Installation ==
 
@@ -55,11 +55,23 @@ No. The release zip already contains `vendor/`.
 
 Yes. The plugin adds Location and Area fields to the Checkout block using WooCommerce’s additional checkout fields. The classic checkout is supported as well.
 
+= How do I charge delivery by place? =
+
+Add **Delivery by location** to a shipping zone and list one rule per line, for example `county: Nairobi = 300`, `locality: Karen = 250` or `area: Karen/Hardy = free`. The most specific rule wins. Use `free` or `unavailable` instead of a number where needed.
+
 = Why is Nairobi listed as “Nairobi County”? =
 
 That label comes from WooCommerce’s Kenya states. The plugin maps it to the Nairobi county in the shared dataset.
 
 == Changelog ==
+
+= 0.2.0 =
+
+* New shipping method **Delivery by location**: set delivery rates per county, locality, or area. The most specific rule wins; a rule can be free or unavailable.
+* The Checkout block now works natively: State is the county, and Location and Area appear for it. Both show on the order confirmation page.
+* The Checkout block is no longer swapped for classic checkout, and the `kenya_locations_replace_checkout_block` filter is gone.
+* Classic checkout updates totals when the county, location, or area changes.
+* REST: an unknown county returns 404 on the localities and constituencies routes.
 
 = 0.1.7 =
 

@@ -15,10 +15,28 @@ This is **not** on WordPress.org. GitHub releases attach a self-contained zip (`
 - WooCommerce **Store Address** (Settings → General): locality + area under Country / State
 - WooCommerce **Checkout block**: State is the county, and a Location and Area select appear for it (WooCommerce's additional checkout fields, no JavaScript build). Shown on the order confirmation page too.
 - WooCommerce classic checkout (`[woocommerce_checkout]`): County → Location → Area when the country is Kenya (WooCommerce State is hidden)
+- WooCommerce shipping method **Delivery by location**: rates per county, locality or area (see below)
 
 The Checkout block is no longer replaced with the classic checkout. In the block, Area lists every area in the county (labelled with its locality), because WooCommerce select options are static; mismatched pairs are dropped on the server. Electoral constituency/ward fields are not used here.
 
 WooCommerce stores Kenya counties as `KE01`…`KE47`, which are **not** IEBC codes. The script reads the state **label** (the county name) when loading localities.
+
+## Delivery by location
+
+Add **Delivery by location** to a shipping zone (WooCommerce → Settings → Shipping → zone → Add shipping method). Rates are one rule per line; the most specific match wins (area, then locality, then county):
+
+```
+# comments start with #
+county: Nairobi = 300
+locality: Karen = 250                 # or locality: Nairobi/Karen = 250
+area: Karen/Hardy = free              # or area: Nairobi/Karen/Hardy = free
+county: Lamu = unavailable
+Mombasa = 800                         # a bare name is a county
+```
+
+A cost is a number, `free` or `unavailable`. **Other places** decides what happens when no rule matches: offer no delivery, or charge the fallback cost. Lines that don't parse (unknown county, locality or area) are listed under the field when you reopen the method.
+
+It works on both the Checkout block and the classic checkout. The block checkout waits a few seconds after a change before it saves the address, so the price can take a moment to update. `docker/setup.sh` seeds a Kenya zone with sample rates.
 
 ## Install from a release
 

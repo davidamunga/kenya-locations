@@ -63,6 +63,30 @@ wp plugin activate kenya-locations
 wp plugin list --status=active --field=name | grep -qx kenya-locations \
   || { echo "  kenya-locations is not active"; exit 1; }
 
+echo "› shipping zone: Kenya, delivery by location"
+# Needs the plugin active: WooCommerce only adds methods that are registered.
+wp eval '
+foreach (WC_Shipping_Zones::get_zones() as $z) {
+  if ($z["zone_name"] !== "Kenya") { continue; }
+  if ($z["shipping_methods"]) { echo "  zone exists\n"; return; }
+  (new WC_Shipping_Zone($z["id"]))->delete(); // left empty by a run before the plugin was active
+}
+$zone = new WC_Shipping_Zone();
+$zone->set_zone_name("Kenya");
+$zone->add_location("KE", "country");
+$zone->save();
+$id = $zone->add_shipping_method("kenya_locations");
+if (! $id) { fwrite(STDERR, "  could not add the kenya_locations method\n"); exit(1); }
+update_option("woocommerce_kenya_locations_" . $id . "_settings", [
+  "title" => "Delivery",
+  "tax_status" => "none",
+  "fallback" => "cost",
+  "fallback_cost" => "1000",
+  "rates" => "county: Nairobi = 300\nlocality: Karen = 250\narea: Karen/Hardy = free\ncounty: Mombasa = 800\ncounty: Lamu = unavailable",
+]);
+echo "  created zone " . $zone->get_id() . " with method instance " . $id . "\n";
+'
+
 echo
 echo "✔ Ready: $URL  (admin / admin → $URL/wp-admin)"
 echo "  Shop: $URL/shop   Checkout: $URL/checkout   REST: $URL/wp-json/kenya-locations/v1/counties"
