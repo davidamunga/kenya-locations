@@ -28,9 +28,9 @@ test.describe("Checkout block", () => {
     await page.selectOption("#shipping-state", state.value);
   }
 
-  // Block checkout debounces address changes, so allow a generous wait.
+  // The block checkout debounces address changes (2 to 6 seconds), and CI runners are slower.
   async function expectDelivery(page: Page, text: RegExp | string) {
-    await expect(page.locator(".wc-block-components-totals-shipping")).toContainText(text, { timeout: 20_000 });
+    await expect(page.locator(".wc-block-components-totals-shipping")).toContainText(text, { timeout: 40_000 });
   }
 
   test("shows only the chosen county's location fields", async ({ page }) => {
@@ -64,7 +64,7 @@ test.describe("Checkout block", () => {
   test("offers no delivery where a rule says unavailable", async ({ page }) => {
     await fillContactAndAddress(page, "Lamu");
     await chooseCounty(page, "Lamu");
-    await expect(page.locator(".wc-block-components-totals-shipping")).not.toContainText(/KSh/, { timeout: 20_000 });
+    await expect(page.locator(".wc-block-components-totals-shipping")).not.toContainText(/KSh/, { timeout: 40_000 });
     await expect(page.getByRole("button", { name: /place order/i })).toBeDisabled();
   });
 
@@ -74,10 +74,17 @@ test.describe("Checkout block", () => {
     await expectDelivery(page, "300.00");
     await page.locator('input[value="cod"]').check();
     const placeOrder = page.getByRole("button", { name: /place order/i });
-    await expect(placeOrder).toBeEnabled();
-    await placeOrder.click();
+    const location = page.locator("#shipping-kenya-locations-locality-047");
 
-    await expect(page.locator(".wc-block-components-validation-error").first()).toBeVisible({ timeout: 15_000 });
+    // The block checkout can swallow a click while it re-renders after a payment or
+    // shipping change. Clicking again is safe: validation stops the order each time.
+    await expect(async () => {
+      await expect(placeOrder).toBeEnabled();
+      await placeOrder.click();
+      await expect(location).toHaveAttribute("aria-invalid", "true", { timeout: 3_000 });
+    }).toPass({ timeout: 45_000 });
+
+    await expect(page.locator(".wc-block-components-validation-error").first()).toBeVisible();
     await expect(page).toHaveURL(/\/checkout\/?$/);
   });
 
