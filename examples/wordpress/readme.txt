@@ -5,7 +5,7 @@ Tags: kenya, counties, localities, areas, woocommerce
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.2
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -73,6 +73,13 @@ Add **Delivery by location** to a shipping zone and list one rule per line, for 
 That label comes from WooCommerce’s Kenya states. The plugin maps it to the Nairobi county in the shared dataset.
 
 == Changelog ==
+
+= 0.2.1 =
+
+* The Checkout block uses two fields, Location and Area, instead of 94. Checkout on WooCommerce older than 11.2 no longer times out.
+* Area narrows to the chosen Location, and Location to the chosen county.
+* My Account and saved addresses keep the county, Location and Area. Addresses saved by 0.2.0 are still read.
+* Dev stack: Mailpit for order emails, and selectable WordPress and WooCommerce versions.
 
 = 0.2.0 =
 
