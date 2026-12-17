@@ -17,6 +17,7 @@ final class CascadingSelect
      *     county_from?: string,
      *     country_from?: string,
      *     sync_state?: string,
+     *     wc_prefix?: string,
      *     locality_label?: string,
      *     locality_placeholder?: string,
      *     field_class?: string,
@@ -62,6 +63,9 @@ final class CascadingSelect
         }
         if (isset($args['sync_state'])) {
             $rootAttrs['data-kenya-sync-state'] = $args['sync_state'];
+        }
+        if (isset($args['wc_prefix'])) {
+            $rootAttrs['data-kenya-wc-prefix'] = $args['wc_prefix'];
         }
 
         echo '<div';

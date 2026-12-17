@@ -87,6 +87,10 @@ update_option("woocommerce_kenya_locations_" . $id . "_settings", [
 echo "  created zone " . $zone->get_id() . " with method instance " . $id . "\n";
 '
 
+echo "› sample customer (shopper / shopper, dev only)"
+wp user get shopper >/dev/null 2>&1 \
+  || wp user create shopper shopper@example.test --role=customer --user_pass=shopper >/dev/null
+
 echo
 echo "✔ Ready: $URL  (admin / admin → $URL/wp-admin)"
 echo "  Shop: $URL/shop   Checkout: $URL/checkout   REST: $URL/wp-json/kenya-locations/v1/counties"

@@ -34,7 +34,7 @@ final class CheckoutFields
 
         Plugin::enqueueAssets();
         echo '<div class="kenya-locations-checkout kenya-locations-checkout--billing">';
-        CascadingSelect::render(self::checkoutSelectArgs('billing'));
+        CascadingSelect::render(self::selectArgs('billing', CustomerAddress::savedSelection('billing')));
         echo '</div>';
     }
 
@@ -46,7 +46,7 @@ final class CheckoutFields
 
         Plugin::enqueueAssets();
         echo '<div class="kenya-locations-checkout kenya-locations-checkout--shipping">';
-        CascadingSelect::render(self::checkoutSelectArgs('shipping'));
+        CascadingSelect::render(self::selectArgs('shipping', CustomerAddress::savedSelection('shipping')));
         echo '</div>';
     }
 
@@ -139,6 +139,7 @@ final class CheckoutFields
     /**
      * @param 'billing'|'shipping' $group
      * @return array{
+     *     selection: Selection,
      *     name: string,
      *     mode: 'full',
      *     country_from: string,
@@ -152,9 +153,10 @@ final class CheckoutFields
      *     path_empty: string
      * }
      */
-    private static function checkoutSelectArgs(string $group): array
+    public static function selectArgs(string $group, ?Selection $selection = null): array
     {
         return [
+            'selection' => $selection ?? Selection::empty(),
             'name' => $group . '_kenya',
             'mode' => 'full',
             'country_from' => '#' . $group . '_country',
@@ -213,7 +215,7 @@ final class CheckoutFields
         return function_exists('is_checkout') && is_checkout();
     }
 
-    private static function selectionFromPost(string $field, string $state): Selection
+    public static function selectionFromPost(string $field, string $state): Selection
     {
         $raw = $_POST[$field] ?? [];
         if (!is_array($raw)) {

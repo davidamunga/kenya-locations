@@ -21,6 +21,7 @@ This plugin ships a copy of `davidamunga/kenya-locations`. It does not copy the 
 * WooCommerce → Settings → General → Store Address: Locality and Area
 * WooCommerce Checkout block: State is the county; Location and Area appear for it
 * WooCommerce classic checkout: County, Location, and Area when the country is Kenya
+* WooCommerce My Account: County, Location, and Area on saved billing and shipping addresses, reused at checkout
 * WooCommerce shipping method **Delivery by location**: rates per county, locality, or area
 
 == Installation ==
