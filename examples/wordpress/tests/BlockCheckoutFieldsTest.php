@@ -23,4 +23,24 @@ final class BlockCheckoutFieldsTest extends TestCase
         $this->assertSame('KE30', $address['properties']['state']['const']);
         $this->assertSame(['country', 'state'], $address['required']);
     }
+
+    public function testOnlyRegistersTheFieldsOnWooCommerceThatCanTakeAnOrderWithThem(): void
+    {
+        // 11.1.3 and older time out placing an order with the 94 fields; 11.2.0 does not.
+        $this->assertFalse(BlockCheckoutFields::isSupported('9.9.8'));
+        $this->assertFalse(BlockCheckoutFields::isSupported('11.1.3'));
+        $this->assertTrue(BlockCheckoutFields::isSupported('11.2.0'));
+        $this->assertTrue(BlockCheckoutFields::isSupported('11.4.0'));
+        $this->assertTrue(BlockCheckoutFields::isSupported('12.0.0'));
+    }
+
+    public function testPrereleasesOfTheMinimumAreNotSupported(): void
+    {
+        $this->assertFalse(BlockCheckoutFields::isSupported('11.2.0-rc.1'));
+    }
+
+    public function testUnknownVersionIsNotSupported(): void
+    {
+        $this->assertFalse(BlockCheckoutFields::isSupported(null));
+    }
 }
