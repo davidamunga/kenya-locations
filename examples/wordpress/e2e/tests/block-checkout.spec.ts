@@ -43,6 +43,35 @@ test.describe("Checkout block", () => {
     await expect(page.locator("#shipping-kenya-locations-locality-001")).toHaveCount(0);
   });
 
+  test("narrows Area to the chosen Location", async ({ page }) => {
+    await fillContactAndAddress(page, "Nairobi");
+    await chooseCounty(page, "Nairobi");
+
+    const area = "#shipping-kenya-locations-area-047";
+    const visibleAreas = () =>
+      page.$$eval(`${area} option`, (options) =>
+        options.filter((o) => !(o as HTMLOptionElement).hidden && o.getAttribute("value")).map((o) => o.getAttribute("value")),
+      );
+
+    // No Location yet: every area in the county is offered.
+    await expect.poll(async () => (await visibleAreas()).length).toBeGreaterThan(20);
+
+    await page.selectOption("#shipping-kenya-locations-locality-047", "Karen");
+    await expect.poll(async () => (await visibleAreas()).every((v) => v?.startsWith("Karen|"))).toBe(true);
+    expect(await visibleAreas()).toContain("Karen|Hardy");
+
+    await page.selectOption(area, "Karen|Hardy");
+    await expect(page.locator(area)).toHaveValue("Karen|Hardy");
+
+    // Another Location: the old Area no longer fits, so it is cleared and its Areas replace the list.
+    const other = await page.$$eval("#shipping-kenya-locations-locality-047 option", (o) =>
+      o.map((x) => x.getAttribute("value") ?? "").find((v) => v && v !== "Karen"),
+    );
+    await page.selectOption("#shipping-kenya-locations-locality-047", other!);
+    await expect(page.locator(area)).toHaveValue("");
+    await expect.poll(async () => (await visibleAreas()).every((v) => v?.startsWith(`${other}|`))).toBe(true);
+  });
+
   test("prices delivery by the most specific place", async ({ page }) => {
     await fillContactAndAddress(page, "Nairobi");
     await chooseCounty(page, "Nairobi");
