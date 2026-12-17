@@ -5,6 +5,9 @@ const port = process.env.WP_PORT ?? "8888";
 
 export default defineConfig({
   testDir: "./tests",
+  // The block checkout waits a few seconds before it prices a changed address, and a
+  // test changes it several times.
+  timeout: 90_000,
   // Orders share one WooCommerce store; keep them sequential.
   workers: 1,
   fullyParallel: false,
