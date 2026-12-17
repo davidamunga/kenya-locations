@@ -19,9 +19,9 @@ This plugin ships a copy of `davidamunga/kenya-locations`. It does not copy the 
 * Shortcode `[kenya_location]`
 * Post / page metabox
 * WooCommerce → Settings → General → Store Address: Locality and Area
-* WooCommerce checkout: County, Location, and Area when the country is Kenya
-
-The default Checkout **block** is rendered as classic checkout automatically so those fields appear without editing the page.
+* WooCommerce Checkout block: State is the county; Location and Area appear for it
+* WooCommerce classic checkout: County, Location, and Area when the country is Kenya
+* WooCommerce shipping method **Delivery by location**: rates per county, locality, or area
 
 == Installation ==
 
@@ -54,6 +54,10 @@ No. The release zip already contains `vendor/`.
 = Does it work with the Checkout block? =
 
 Yes. The plugin adds Location and Area fields to the Checkout block using WooCommerce’s additional checkout fields. The classic checkout is supported as well.
+
+= How do I charge delivery by place? =
+
+Add **Delivery by location** to a shipping zone and list one rule per line, for example `county: Nairobi = 300`, `locality: Karen = 250` or `area: Karen/Hardy = free`. The most specific rule wins. Use `free` or `unavailable` instead of a number where needed.
 
 = Why is Nairobi listed as “Nairobi County”? =
 

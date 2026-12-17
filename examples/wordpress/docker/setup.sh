@@ -47,6 +47,25 @@ if [ -z "$(wp post list --post_type=product --name=sample-product --format=ids)"
     --regular_price=1000 --status=publish --user=admin >/dev/null
 fi
 
+echo "› shipping zone: Kenya, delivery by location"
+wp eval '
+$existing = array_filter(WC_Shipping_Zones::get_zones(), fn ($z) => $z["zone_name"] === "Kenya");
+if ($existing) { echo "  zone exists\n"; return; }
+$zone = new WC_Shipping_Zone();
+$zone->set_zone_name("Kenya");
+$zone->add_location("KE", "country");
+$zone->save();
+$id = $zone->add_shipping_method("kenya_locations");
+update_option("woocommerce_kenya_locations_" . $id . "_settings", [
+  "title" => "Delivery",
+  "tax_status" => "none",
+  "fallback" => "cost",
+  "fallback_cost" => "1000",
+  "rates" => "county: Nairobi = 300\nlocality: Karen = 250\narea: Karen/Hardy = free\ncounty: Mombasa = 800\ncounty: Lamu = unavailable",
+]);
+echo "  created zone " . $zone->get_id() . " with method instance " . $id . "\n";
+'
+
 echo "› classic checkout page (/classic-checkout/)"
 if [ -z "$(wp post list --post_type=page --name=classic-checkout --format=ids)" ]; then
   wp post create --post_type=page --post_status=publish --post_title="Classic checkout" \

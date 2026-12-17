@@ -15,9 +15,19 @@ test.describe("Classic checkout", () => {
     await page.fill("#billing_phone", "0712345678");
     await page.fill("#billing_email", "classic@example.test");
 
+    const shipping = page.locator("tr.woocommerce-shipping-totals");
+
     await page.selectOption("#billing-kenya-county", "047");
+    await expect(shipping).toContainText("300.00");
+
+    await expect(page.locator("#billing-kenya-locality")).toBeEnabled();
     await page.selectOption("#billing-kenya-locality", "Karen");
+    await expect(shipping).toContainText("250.00");
+
+    await expect(page.locator("#billing-kenya-area")).toBeEnabled();
     await page.selectOption("#billing-kenya-area", "Hardy");
+    await expect(shipping).not.toContainText("250.00");
+    await expect(page.locator("#billing-kenya-locality")).toHaveValue("Karen"); // refresh keeps the choice
     await page.locator("#payment_method_cod").check();
     await page.locator("#place_order").click();
 

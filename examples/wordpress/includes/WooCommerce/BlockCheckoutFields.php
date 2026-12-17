@@ -159,7 +159,7 @@ final class BlockCheckoutFields
         ];
     }
 
-    private static function stateCode(string $countyCode): ?string
+    public static function stateCode(string $countyCode): ?string
     {
         static $map;
         if ($map === null) {
@@ -175,7 +175,7 @@ final class BlockCheckoutFields
         return $map[$countyCode] ?? null;
     }
 
-    private static function countyFromState(string $state): ?string
+    public static function countyFromState(string $state): ?string
     {
         $label = WC()->countries->get_states('KE')[$state] ?? null;
 

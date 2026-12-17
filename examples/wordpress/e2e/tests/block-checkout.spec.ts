@@ -1,6 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { addSampleProductToCart, adminLogin, orderIdFrom } from "./helpers";
 
+// The seeded store ships to Kenya (docker/setup.sh), so the block checkout asks for
+// the shipping address first and reuses it for billing.
 test.describe("Checkout block", () => {
   test.beforeEach(async ({ page }) => {
     await addSampleProductToCart(page);
@@ -8,49 +10,83 @@ test.describe("Checkout block", () => {
     await page.waitForSelector("#email");
   });
 
-  async function fillContactAndAddress(page: import("@playwright/test").Page, city: string) {
+  async function fillContactAndAddress(page: Page, city: string) {
     await page.fill("#email", "e2e@example.test");
-    await page.fill("#billing-first_name", "E2E");
-    await page.fill("#billing-last_name", "Shopper");
-    await page.fill("#billing-address_1", "1 Test Street");
-    await page.fill("#billing-city", city);
-    await page.fill("#billing-postcode", "00100");
+    await page.fill("#shipping-first_name", "E2E");
+    await page.fill("#shipping-last_name", "Shopper");
+    await page.fill("#shipping-address_1", "1 Test Street");
+    await page.fill("#shipping-city", city);
+    await page.fill("#shipping-postcode", "00100");
   }
 
-  async function chooseCounty(page: import("@playwright/test").Page, name: string) {
-    const states = await page.$$eval("#billing-state option", (o) =>
+  async function chooseCounty(page: Page, name: string) {
+    const states = await page.$$eval("#shipping-state option", (o) =>
       o.map((x) => ({ value: (x as HTMLOptionElement).value, label: x.textContent ?? "" })),
     );
     const state = states.find((s) => s.label.includes(name));
     if (!state) throw new Error(`No state option for ${name}`);
-    await page.selectOption("#billing-state", state.value);
+    await page.selectOption("#shipping-state", state.value);
+  }
+
+  // Block checkout debounces address changes, so allow a generous wait.
+  async function expectDelivery(page: Page, text: RegExp | string) {
+    await expect(page.locator(".wc-block-components-totals-shipping")).toContainText(text, { timeout: 20_000 });
   }
 
   test("shows only the chosen county's location fields", async ({ page }) => {
     await chooseCounty(page, "Mombasa");
-    await expect(page.locator("#billing-kenya-locations-locality-001")).toBeVisible();
-    await expect(page.locator("#billing-kenya-locations-locality-047")).toHaveCount(0);
+    await expect(page.locator("#shipping-kenya-locations-locality-001")).toBeVisible();
+    await expect(page.locator("#shipping-kenya-locations-locality-047")).toHaveCount(0);
 
     await chooseCounty(page, "Nairobi");
-    await expect(page.locator("#billing-kenya-locations-locality-047")).toBeVisible();
-    await expect(page.locator("#billing-kenya-locations-locality-001")).toHaveCount(0);
+    await expect(page.locator("#shipping-kenya-locations-locality-047")).toBeVisible();
+    await expect(page.locator("#shipping-kenya-locations-locality-001")).toHaveCount(0);
+  });
+
+  test("prices delivery by the most specific place", async ({ page }) => {
+    await fillContactAndAddress(page, "Nairobi");
+    await chooseCounty(page, "Nairobi");
+    await expectDelivery(page, "300.00"); // county rule
+
+    await page.selectOption("#shipping-kenya-locations-locality-047", "Karen");
+    await expectDelivery(page, "250.00"); // locality rule
+
+    await page.selectOption("#shipping-kenya-locations-area-047", "Karen|Hardy");
+    await expectDelivery(page, /free/i); // area rule
+
+    await chooseCounty(page, "Mombasa");
+    await expectDelivery(page, "800.00");
+
+    await chooseCounty(page, "Kisumu");
+    await expectDelivery(page, "1,000.00"); // fallback for places without a rule
+  });
+
+  test("offers no delivery where a rule says unavailable", async ({ page }) => {
+    await fillContactAndAddress(page, "Lamu");
+    await chooseCounty(page, "Lamu");
+    await expect(page.locator(".wc-block-components-totals-shipping")).not.toContainText(/KSh/, { timeout: 20_000 });
+    await expect(page.getByRole("button", { name: /place order/i })).toBeDisabled();
   });
 
   test("blocks the order until a location is chosen", async ({ page }) => {
     await fillContactAndAddress(page, "Nairobi");
     await chooseCounty(page, "Nairobi");
+    await expectDelivery(page, "300.00");
     await page.locator('input[value="cod"]').check();
-    await page.getByRole("button", { name: /place order/i }).click();
+    const placeOrder = page.getByRole("button", { name: /place order/i });
+    await expect(placeOrder).toBeEnabled();
+    await placeOrder.click();
 
-    await expect(page.locator(".wc-block-components-validation-error").first()).toBeVisible();
+    await expect(page.locator(".wc-block-components-validation-error").first()).toBeVisible({ timeout: 15_000 });
     await expect(page).toHaveURL(/\/checkout\/?$/);
   });
 
   test("places an order and shows the location on the confirmation and admin pages", async ({ page, browser }) => {
     await fillContactAndAddress(page, "Nairobi");
     await chooseCounty(page, "Nairobi");
-    await page.selectOption("#billing-kenya-locations-locality-047", "Karen");
-    await page.selectOption("#billing-kenya-locations-area-047", "Karen|Hardy");
+    await page.selectOption("#shipping-kenya-locations-locality-047", "Karen");
+    await page.selectOption("#shipping-kenya-locations-area-047", "Karen|Hardy");
+    await expectDelivery(page, /free/i);
     await page.locator('input[value="cod"]').check();
     await page.getByRole("button", { name: /place order/i }).click();
 
