@@ -24,6 +24,10 @@ wp rewrite structure '/%postname%/' --hard >/dev/null
 echo "› WooCommerce"
 wp plugin is-installed woocommerce || wp plugin install woocommerce
 wp plugin is-active woocommerce || wp plugin activate woocommerce
+# WooCommerce queues an onboarding redirect on activation. WP-CLI loads the admin
+# context for plugin commands, hits that redirect and exits 0 without running the
+# command, which silently swallowed the next `wp plugin activate`.
+wp transient delete _wc_activation_redirect >/dev/null 2>&1 || true
 
 echo "› store defaults (Kenya, KES, COD)"
 wp option update woocommerce_default_country "KE:KE30"   # Nairobi
@@ -53,7 +57,11 @@ echo "› Kenya Locations plugin"
 if [ ! -f wp-content/plugins/kenya-locations/vendor/autoload.php ]; then
   echo "  vendor/ missing — run: composer dev:deps"; exit 1
 fi
-wp plugin is-active kenya-locations || wp plugin activate kenya-locations
+# `wp plugin is-active` can report success on a fresh install while the plugin is
+# inactive, so activate unconditionally (a no-op when already active) and verify.
+wp plugin activate kenya-locations
+wp plugin list --status=active --field=name | grep -qx kenya-locations \
+  || { echo "  kenya-locations is not active"; exit 1; }
 
 echo
 echo "✔ Ready: $URL  (admin / admin → $URL/wp-admin)"

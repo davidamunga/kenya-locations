@@ -23,7 +23,11 @@ test.describe("REST API", () => {
   });
 
   test("returns 404 for an unknown county", async ({ request }) => {
-    expect((await request.get(`${api}/counties/Nowhere`)).status()).toBe(404);
-    expect((await request.get(`${api}/counties/Nowhere/localities`)).status()).toBe(404);
+    // Require the plugin's own error code: WordPress's generic "no route" is also a 404.
+    for (const path of ["counties/Nowhere", "counties/Nowhere/localities", "counties/Nowhere/constituencies"]) {
+      const res = await request.get(`${api}/${path}`);
+      expect(res.status(), path).toBe(404);
+      expect((await res.json()).code, path).toBe("kenya_locations_not_found");
+    }
   });
 });
