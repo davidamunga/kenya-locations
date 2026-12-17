@@ -2445,6 +2445,41 @@
     "county_code": "017"
   },
   {
+    "name": "Mandera Town",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Elwak",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Rhamu",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Takaba",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Lafey",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Banissa",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Kutulo",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
     "name": "Butiye",
     "county": "Marsabit",
     "county_code": "010"
@@ -4400,6 +4435,36 @@
     "county_code": "013"
   },
   {
+    "name": "Kitale",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Kiminini",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Endebess",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Cherangany",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Saboti",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Kwanza",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
     "name": "Kakuma",
     "county": "Turkana",
     "county_code": "023"
@@ -4563,6 +4628,46 @@
     "name": "Wodanga",
     "county": "Vihiga",
     "county_code": "038"
+  },
+  {
+    "name": "Wajir Town",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Habaswein",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Griftu",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Eldas",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Tarbaj",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Buna",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Bute",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Diff",
+    "county": "Wajir",
+    "county_code": "008"
   },
   {
     "name": "Endugh",

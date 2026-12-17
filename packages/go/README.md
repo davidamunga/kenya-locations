@@ -4,7 +4,7 @@ Kenyan administrative divisions — counties, sub-counties, constituencies,
 wards, localities, and areas — as a typed, dependency-free Go module.
 
 **47** counties · **302** sub-counties · **290** constituencies ·
-**1,450** wards · **917** localities · **1,829** areas
+**1,450** wards · **938** localities · **2,000** areas
 
 The JSON data is embedded in the package and parsed lazily on first use. There
 is nothing to initialise and no network access. Every function is safe for
