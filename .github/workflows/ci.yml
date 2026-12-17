@@ -404,6 +404,49 @@ jobs:
           path: examples/wordpress/dist/kenya-locations-wordpress*.zip
           retention-days: 7
 
+  # Boots WordPress + WooCommerce from examples/wordpress/docker and drives the
+  # plugin in a real browser (block checkout, classic checkout, REST).
+  ci-wordpress-e2e:
+    name: WordPress example — E2E
+    needs: changes
+    if: needs.changes.outputs.wordpress == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: examples/wordpress/e2e/package-lock.json
+      - name: Start WordPress and WooCommerce
+        working-directory: examples/wordpress
+        run: composer dev:up
+      - name: Install Playwright
+        working-directory: examples/wordpress/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run E2E tests
+        working-directory: examples/wordpress/e2e
+        run: npm test
+      - name: WordPress logs
+        if: failure()
+        working-directory: examples/wordpress
+        run: docker compose -f docker/compose.yml logs --tail 200
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: wordpress-e2e-report
+          path: |
+            examples/wordpress/e2e/playwright-report
+            examples/wordpress/e2e/test-results
+          retention-days: 7
+
   # ── Web demo ──────────────────────────────────────────────────────────────
   ci-web:
     name: Web — Build
