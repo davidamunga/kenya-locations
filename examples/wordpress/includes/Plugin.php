@@ -16,7 +16,7 @@ use KenyaLocationsExample\WooCommerce\StoreAddress;
 
 final class Plugin
 {
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.2.1';
     public const TEXT_DOMAIN = 'kenya-locations';
     public const SCRIPT = 'kenya-locations-cascading';
     public const STYLE = 'kenya-locations-cascading';
