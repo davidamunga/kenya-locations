@@ -66,14 +66,15 @@ final class CustomerAddress
         foreach ($customer->get_meta_data() as $item) {
             $meta[$item->key] = $item->value;
         }
-        [$locality, $area] = CustomerLocationMeta::read($meta, $group, $county);
+        [$locality, $area] = CustomerLocationMeta::read($meta, $group, $county, (string) $state);
 
         return Selection::fromNames($county, $locality, $area);
     }
 
     /**
-     * WooCommerce adds the Checkout block's per-county fields to the account address form once a
-     * county is saved. The cascading field replaces them (it posts the same names), so hide those.
+     * WooCommerce adds the Checkout block's Location and Area fields to the account address form
+     * once a county is saved. The cascading field replaces them (it posts the same names), so
+     * hide those.
      *
      * @param array<string, mixed> $address
      * @return array<string, mixed>
@@ -111,7 +112,8 @@ final class CustomerAddress
                 $customer->delete_meta_data($item->key);
             }
         }
-        foreach (CustomerLocationMeta::toMeta($group, $selection) as $key => $value) {
+        $stateCode = BlockCheckoutFields::stateCode((string) $selection->countyCode) ?? (string) $state;
+        foreach (CustomerLocationMeta::toMeta($group, $selection, $stateCode) as $key => $value) {
             $customer->update_meta_data($key, $value);
         }
     }

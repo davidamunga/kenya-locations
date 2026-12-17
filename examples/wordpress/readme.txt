@@ -58,7 +58,11 @@ Yes. The plugin adds Location and Area fields to the Checkout block using WooCom
 
 = Which WooCommerce versions does the Checkout block support? =
 
-The Location and Area fields in the Checkout block need WooCommerce 11.2.0 or later. On older versions the block checkout works but without those two fields, because WooCommerce 11.1 and older take too long to process them when an order is placed. The classic checkout, the REST API and delivery by county work on older versions too.
+The Location and Area fields use WooCommerce's additional checkout fields, so they need WooCommerce 8.9 or later. The plugin is tested on the latest WooCommerce and on 9.9.
+
+= Do addresses saved by earlier versions keep their Location and Area? =
+
+Yes. Version 0.2.0 stored one pair of fields per county for the Checkout block, and the plugin still reads those.
 
 = How do I charge delivery by place? =
 

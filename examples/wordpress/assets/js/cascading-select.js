@@ -276,9 +276,10 @@
     }, 250);
   }
 
-  // My Account saves and validates the Checkout block's per-county fields itself. Post the
-  // choice under the names it expects (`_wc_billing/kenya-locations/locality-047`), so a saved
-  // address keeps its Location and Area. The prefix is set only where that applies.
+  // My Account saves and validates the Checkout block's two fields itself (Location and Area, each
+  // listing every county). Post the choice under the names and values it expects
+  // (`_wc_billing/kenya-locations/locality` = `KE30|Karen`, `.../area` = `KE30|Karen|Hardy`), so a
+  // saved address keeps its Location and Area. The prefix is set only where that applies.
   function mirrorWooFields(root) {
     var prefix = root && root.getAttribute("data-kenya-wc-prefix");
     if (!prefix) {
@@ -288,10 +289,12 @@
       input.remove();
     });
 
+    var stateSelector = root.getAttribute("data-kenya-sync-state");
+    var state = stateSelector ? document.querySelector(stateSelector) : null;
     var county = root.querySelector("[data-kenya-field=county]");
     var locality = root.querySelector("[data-kenya-field=locality]");
     var area = root.querySelector("[data-kenya-field=area]");
-    if (!county || !county.value || !locality || !locality.value) {
+    if (!state || !state.value || !county || !county.value || !locality || !locality.value) {
       return;
     }
 
@@ -299,14 +302,14 @@
       var input = document.createElement("input");
       input.type = "hidden";
       input.setAttribute("data-kenya-wc", "1");
-      input.name = prefix + "kenya-locations/" + kind + "-" + county.value;
+      input.name = prefix + "kenya-locations/" + kind;
       input.value = value;
       root.appendChild(input);
     }
 
-    add("locality", locality.value);
+    add("locality", state.value + "|" + locality.value);
     if (area && area.value) {
-      add("area", locality.value + "|" + area.value);
+      add("area", state.value + "|" + locality.value + "|" + area.value);
     }
   }
 

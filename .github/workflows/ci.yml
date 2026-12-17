@@ -406,10 +406,8 @@ jobs:
 
   # Boots WordPress + WooCommerce from examples/wordpress/docker and drives the
   # plugin in a real browser (block checkout, classic checkout, REST, email).
-  # Two cells: the current WordPress and WooCommerce, and an old pair to prove the
-  # plugin still works there. On WooCommerce older than 11.2 the Checkout block's
-  # per-county fields time out placing an order, so the plugin leaves them out
-  # (BlockCheckoutFields::MIN_WC_VERSION) and only the tests that fit run.
+  # Two cells: the current WordPress and WooCommerce, and an old pair that runs
+  # the same tests, to prove the plugin still works there.
   ci-wordpress-e2e:
     name: WordPress example — E2E (${{ matrix.name }})
     needs: changes
@@ -421,16 +419,12 @@ jobs:
       matrix:
         include:
           - name: latest
-            tests: ""
           - name: WordPress 6.8, WooCommerce 9.9
             wp_image: wordpress:6.8-php8.3-apache
             wc_version: "9.9.8"
-            legacy: "1"
-            tests: tests/rest.spec.ts tests/classic-checkout.spec.ts tests/legacy-block-checkout.spec.ts tests/emails.spec.ts
     env:
       WP_IMAGE: ${{ matrix.wp_image }}
       WC_VERSION: ${{ matrix.wc_version }}
-      WC_LEGACY: ${{ matrix.legacy }}
     steps:
       - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
@@ -465,7 +459,7 @@ jobs:
           fi
       - name: Run E2E tests
         working-directory: examples/wordpress/e2e
-        run: npx playwright test ${{ matrix.tests }}
+        run: npx playwright test
       - name: WordPress logs
         if: failure()
         working-directory: examples/wordpress
