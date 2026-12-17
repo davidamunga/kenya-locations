@@ -32,6 +32,23 @@ final class BlockCheckoutFields
     {
         add_action('woocommerce_init', [self::class, 'register']);
         add_action('woocommerce_store_api_checkout_update_order_meta', [self::class, 'mirrorToOrder']);
+        add_action('wp_enqueue_scripts', [self::class, 'enqueueAreaFilter']);
+    }
+
+    /** Narrows the Area options to the chosen Location (the block's select options are static). */
+    public static function enqueueAreaFilter(): void
+    {
+        if (!function_exists('is_checkout') || !is_checkout()) {
+            return;
+        }
+
+        wp_enqueue_script(
+            'kenya-locations-block-area-filter',
+            Plugin::url('assets') . '/js/block-area-filter.js',
+            [],
+            Plugin::VERSION,
+            true,
+        );
     }
 
     /** Whether this WooCommerce version can carry the fields without timing out at checkout. */

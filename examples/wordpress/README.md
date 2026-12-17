@@ -15,9 +15,10 @@ This is **not** on WordPress.org. GitHub releases attach a self-contained zip (`
 - WooCommerce **Store Address** (Settings → General): locality + area under Country / State
 - WooCommerce **Checkout block**: State is the county, and a Location and Area select appear for it (WooCommerce's additional checkout fields, no JavaScript build). Shown on the order confirmation page too.
 - WooCommerce classic checkout (`[woocommerce_checkout]`): County → Location → Area when the country is Kenya (WooCommerce State is hidden)
+- WooCommerce **My Account → Addresses**: County → Location → Area on the billing and shipping address forms. The choice is saved to the customer (the same storage the Checkout block uses), so the classic checkout and the Checkout block start from the saved address
 - WooCommerce shipping method **Delivery by location**: rates per county, locality or area (see below)
 
-The Checkout block is no longer replaced with the classic checkout. In the block, Area lists every area in the county (labelled with its locality), because WooCommerce select options are static; mismatched pairs are dropped on the server. Electoral constituency/ward fields are not used here.
+The Checkout block is no longer replaced with the classic checkout. In the block, WooCommerce select options are static, so Area is registered with every area in the county (labelled with its locality). A small script (`assets/js/block-area-filter.js`) hides the ones that belong to other Locations and clears an Area that stops matching; the server still drops mismatched pairs. Electoral constituency/ward fields are not used here.
 
 WooCommerce stores Kenya counties as `KE01`…`KE47`, which are **not** IEBC codes. The script reads the state **label** (the county name) when loading localities.
 
@@ -36,7 +37,7 @@ Mombasa = 800                         # a bare name is a county
 
 A cost is a number, `free` or `unavailable`. **Other places** decides what happens when no rule matches: offer no delivery, or charge the fallback cost. Lines that don't parse (unknown county, locality or area) are listed under the field when you reopen the method.
 
-It works on both the Checkout block and the classic checkout. The block checkout waits a few seconds after a change before it saves the address, so the price can take a moment to update. `docker/setup.sh` seeds a Kenya zone with sample rates.
+It works on both the Checkout block and the classic checkout. The block checkout waits a few seconds after a change before it saves the address, so the price can take a moment to update. `docker/setup.sh` seeds a Kenya zone with sample rates and a customer (`shopper` / `shopper`, dev only) for the account tests.
 
 ## Install from a release
 
