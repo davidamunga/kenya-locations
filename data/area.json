@@ -5760,6 +5760,156 @@
     "county_code": "017"
   },
   {
+    "name": "Shafshafey",
+    "locality": "Mandera Town",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Bulla Mpya",
+    "locality": "Mandera Town",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Khalalio",
+    "locality": "Mandera Town",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Neboi",
+    "locality": "Mandera Town",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Arabia",
+    "locality": "Mandera Town",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Elwak North",
+    "locality": "Elwak",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Elwak South",
+    "locality": "Elwak",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Shimbir Fatuma",
+    "locality": "Elwak",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Rhamu Dimtu",
+    "locality": "Rhamu",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Ashabito",
+    "locality": "Rhamu",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Guticha",
+    "locality": "Rhamu",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Morothile",
+    "locality": "Rhamu",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Takaba South",
+    "locality": "Takaba",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Lag Sure",
+    "locality": "Takaba",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Dandu",
+    "locality": "Takaba",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Gither",
+    "locality": "Takaba",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Alungo Gof",
+    "locality": "Lafey",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Fino",
+    "locality": "Lafey",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Libehia",
+    "locality": "Lafey",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Warankara",
+    "locality": "Lafey",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Derkhale",
+    "locality": "Banissa",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Guba",
+    "locality": "Banissa",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Kiliwehiri",
+    "locality": "Banissa",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Malkamari",
+    "locality": "Banissa",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
+    "name": "Wargudud",
+    "locality": "Kutulo",
+    "county": "Mandera",
+    "county_code": "009"
+  },
+  {
     "name": "Butiye Centre",
     "locality": "Butiye",
     "county": "Marsabit",
@@ -10212,6 +10362,150 @@
     "county_code": "013"
   },
   {
+    "name": "Milimani",
+    "locality": "Kitale",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Bondeni",
+    "locality": "Kitale",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Kipsongo",
+    "locality": "Kitale",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Kibomet",
+    "locality": "Kitale",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Tuwan",
+    "locality": "Kitale",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Nabiswa",
+    "locality": "Kiminini",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Sirende",
+    "locality": "Kiminini",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Waitaluk",
+    "locality": "Kiminini",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Hospital",
+    "locality": "Kiminini",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Chepchoina",
+    "locality": "Endebess",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Matumbei",
+    "locality": "Endebess",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Suam",
+    "locality": "Endebess",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Kaplamai",
+    "locality": "Cherangany",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Makutano",
+    "locality": "Cherangany",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Motosiet",
+    "locality": "Cherangany",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Sinyerere",
+    "locality": "Cherangany",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Sitatunga",
+    "locality": "Cherangany",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Matisi",
+    "locality": "Saboti",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Kinyoro",
+    "locality": "Saboti",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Machewa",
+    "locality": "Saboti",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Tuwani",
+    "locality": "Saboti",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Bidii",
+    "locality": "Kwanza",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Kapomboi",
+    "locality": "Kwanza",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
+    "name": "Keiyo",
+    "locality": "Kwanza",
+    "county": "Trans Nzoia",
+    "county_code": "026"
+  },
+  {
     "name": "Kakuma Refugee Camp",
     "locality": "Kakuma",
     "county": "Turkana",
@@ -10888,6 +11182,168 @@
     "locality": "Wodanga",
     "county": "Vihiga",
     "county_code": "038"
+  },
+  {
+    "name": "Wagberi",
+    "locality": "Wajir Town",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Township",
+    "locality": "Wajir Town",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Barwago",
+    "locality": "Wajir Town",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Khorof Harar",
+    "locality": "Wajir Town",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Lagboghol South",
+    "locality": "Habaswein",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Dadaja Bulla",
+    "locality": "Habaswein",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Ibrahim Ure",
+    "locality": "Habaswein",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Diif",
+    "locality": "Habaswein",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Hadado",
+    "locality": "Griftu",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Athibohol",
+    "locality": "Griftu",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Wagalla",
+    "locality": "Griftu",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Ganyure",
+    "locality": "Griftu",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Della",
+    "locality": "Eldas",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Elnur",
+    "locality": "Eldas",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Tula Tula",
+    "locality": "Eldas",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Lakoley South",
+    "locality": "Eldas",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Basir",
+    "locality": "Eldas",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Elben",
+    "locality": "Tarbaj",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Sarman",
+    "locality": "Tarbaj",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Wargadud",
+    "locality": "Tarbaj",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Ademasajide",
+    "locality": "Buna",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Arbajahan",
+    "locality": "Buna",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Batalu",
+    "locality": "Bute",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Danaba",
+    "locality": "Bute",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Godoma",
+    "locality": "Bute",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Burder",
+    "locality": "Diff",
+    "county": "Wajir",
+    "county_code": "008"
+  },
+  {
+    "name": "Benane",
+    "locality": "Diff",
+    "county": "Wajir",
+    "county_code": "008"
   },
   {
     "name": "Chepareria",

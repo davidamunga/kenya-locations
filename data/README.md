@@ -47,11 +47,11 @@ All codes are zero-padded strings. Field names are `snake_case`.
 - **Two entries are left out:** Tiaty (Baringo) and Kalama (Machakos) are in the source layer but no ward points to them.
 - **Don't hand-edit it.** Rebuild with the script; `--check` fails if the files are out of date.
 
-### `locality.json` — 917 records, key `county_code` + `name`
+### `locality.json` — 938 records, key `county_code` + `name`
 
 `name`, `county`, `county_code`. The same locality name can exist in several counties ("Bura", "Makadara"). Stable IDs and ward links are planned for 0.12.
 
-### `area.json` — 1,829 records, key `county_code` + `locality` + `name`
+### `area.json` — 1,905 records, key `county_code` + `locality` + `name`
 
 `name`, `locality`, `county`, `county_code`.
 

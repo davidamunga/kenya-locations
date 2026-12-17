@@ -5,7 +5,7 @@ wards, localities and areas) as a typed Python library, with optional
 Django and FastAPI integrations.
 
 **47** counties · **302** sub-counties · **290** constituencies ·
-**1,450** wards · **917** localities · **1,829** areas
+**1,450** wards · **938** localities · **1,905** areas
 
 The core library has no dependencies. JSON loads lazily from the package on
 first use and is cached for the life of the process. Every record is a frozen

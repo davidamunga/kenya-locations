@@ -11,7 +11,7 @@
 
 Kenyan administrative divisions — counties, sub-counties, constituencies, wards, localities, and areas — packaged as a fast, well-typed library for JavaScript/TypeScript, React, Kotlin/JVM, Swift, Dart/Flutter, PHP, .NET, and Python (with Django and FastAPI integrations).
 
-**47** counties · **302** sub-counties · **290** constituencies · **1,450** wards · **917** localities · **1,829** areas
+**47** counties · **302** sub-counties · **290** constituencies · **1,450** wards · **938** localities · **1,905** areas
 
 ---
 
@@ -336,7 +336,7 @@ results := kl.Search("Nairob", kl.WithLimit(20)) // matches "Nairobi"
 County (47)
 ├── Metadata: capital, area_km2, population_2019, region, postal_code
 ├── Locality → Area          (informal addressing: estates, neighbourhoods)
-│   917 localities · 1,829 areas
+│   938 localities · 1,905 areas
 └── Constituency → Ward      (electoral / administrative)
     290 constituencies · 1,450 wards
     └── Sub-County (302)
@@ -553,10 +553,10 @@ npm install kenya-locations-react
 | `useSubCountyOfWard(nameOrCode)` | `SubCounty \| undefined` | Parent sub-county of a ward |
 | `useSubCounties()` | `SubCounty[]` | All 302 sub-counties |
 | `useSubCountiesInCounty(nameOrCode)` | `SubCounty[]` | Sub-counties in a county |
-| `useLocalities()` | `Locality[]` | All 917 localities |
+| `useLocalities()` | `Locality[]` | All 938 localities |
 | `useLocalitiesInCounty(countyName)` | `Locality[]` | Localities in a county |
 | `useLocality(name, countyName?)` | `LocalityWrapper \| undefined` | Single locality (county-scoped) |
-| `useAreas()` | `Area[]` | All 1,829 areas |
+| `useAreas()` | `Area[]` | All 1,905 areas |
 | `useAreasInLocality(localityName, county?)` | `Area[]` | Areas in a locality; pass the county for names used in more than one county |
 | `useAreasInCounty(countyName)` | `Area[]` | Areas in a county |
 | `useSearch(query, options?)` | `{ results: SearchResult[], isPending: boolean }` | Debounced fuzzy search |
