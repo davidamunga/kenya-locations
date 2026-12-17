@@ -66,7 +66,10 @@ test.describe("Saved addresses", () => {
     await addSampleProductToCart(page, true);
     await page.goto("/checkout/");
 
-    await expect(page.locator("#shipping-kenya-locations-locality-047")).toHaveValue("Karen", { timeout: 20_000 });
+    await expect(page.locator("#shipping-kenya-locations-locality")).toHaveValue(
+      `${await page.inputValue("#shipping-state")}|Karen`,
+      { timeout: 20_000 },
+    );
     await expect(page.locator(".wc-block-components-totals-shipping")).toContainText("250.00", { timeout: 40_000 });
   });
 

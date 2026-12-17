@@ -6,6 +6,7 @@ namespace KenyaLocationsExample\Shipping;
 
 use KenyaLocationsExample\Selection;
 use KenyaLocationsExample\WooCommerce\BlockCheckoutFields;
+use KenyaLocationsExample\WooCommerce\CustomerLocationMeta;
 
 /**
  * Reads the customer's County → Location → Area for a shipping package.
@@ -60,7 +61,7 @@ final class PackageLocation
             return Selection::empty();
         }
 
-        [$locality, $area] = self::classicPost() ?? self::blockCustomer($county);
+        [$locality, $area] = self::classicPost() ?? self::blockCustomer($county, (string) ($destination['state'] ?? ''));
 
         return Selection::fromNames($county, $locality, $area);
     }
@@ -89,17 +90,17 @@ final class PackageLocation
     }
 
     /** @return array{0: ?string, 1: ?string} */
-    private static function blockCustomer(string $countyCode): array
+    private static function blockCustomer(string $countyCode, string $stateCode): array
     {
         if (!function_exists('WC') || WC()->customer === null) {
             return [null, null];
         }
 
-        $locality = WC()->customer->get_meta('_wc_shipping/' . BlockCheckoutFields::fieldId('locality', $countyCode));
-        $area = WC()->customer->get_meta('_wc_shipping/' . BlockCheckoutFields::fieldId('area', $countyCode));
+        $meta = [];
+        foreach (CustomerLocationMeta::keysFor('shipping', $countyCode) as $key) {
+            $meta[$key] = WC()->customer->get_meta($key);
+        }
 
-        $area = is_string($area) && str_contains($area, '|') ? explode('|', $area, 2)[1] : null;
-
-        return [is_string($locality) && $locality !== '' ? $locality : null, $area];
+        return CustomerLocationMeta::read($meta, 'shipping', $countyCode, $stateCode);
     }
 }

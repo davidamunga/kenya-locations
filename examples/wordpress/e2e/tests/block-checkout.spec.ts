@@ -33,43 +33,49 @@ test.describe("Checkout block", () => {
     await expect(page.locator(".wc-block-components-totals-shipping")).toContainText(text, { timeout: 40_000 });
   }
 
-  test("shows only the chosen county's location fields", async ({ page }) => {
+  const LOCALITY = "#shipping-kenya-locations-locality";
+  const AREA = "#shipping-kenya-locations-area";
+
+  // The options the shopper can pick (the block lists every place; the filter hides the rest).
+  const offered = (page: Page, select: string) =>
+    page.$$eval(`${select} option`, (options) =>
+      options.filter((o) => !(o as HTMLOptionElement).hidden && o.getAttribute("value")).map((o) => o.getAttribute("value") as string),
+    );
+
+  test("offers only the chosen county's locations", async ({ page }) => {
     await chooseCounty(page, "Mombasa");
-    await expect(page.locator("#shipping-kenya-locations-locality-001")).toBeVisible();
-    await expect(page.locator("#shipping-kenya-locations-locality-047")).toHaveCount(0);
+    const mombasa = await page.inputValue("#shipping-state");
+    await expect.poll(async () => (await offered(page, LOCALITY)).length).toBeGreaterThan(5);
+    expect((await offered(page, LOCALITY)).every((v) => v.startsWith(`${mombasa}|`))).toBe(true);
 
     await chooseCounty(page, "Nairobi");
-    await expect(page.locator("#shipping-kenya-locations-locality-047")).toBeVisible();
-    await expect(page.locator("#shipping-kenya-locations-locality-001")).toHaveCount(0);
+    const nairobi = await page.inputValue("#shipping-state");
+    expect(nairobi).not.toBe(mombasa);
+    await expect.poll(async () => (await offered(page, LOCALITY)).every((v) => v.startsWith(`${nairobi}|`))).toBe(true);
+    expect(await offered(page, LOCALITY)).toContain(`${nairobi}|Karen`);
   });
 
   test("narrows Area to the chosen Location", async ({ page }) => {
     await fillContactAndAddress(page, "Nairobi");
     await chooseCounty(page, "Nairobi");
+    const nairobi = await page.inputValue("#shipping-state");
 
-    const area = "#shipping-kenya-locations-area-047";
-    const visibleAreas = () =>
-      page.$$eval(`${area} option`, (options) =>
-        options.filter((o) => !(o as HTMLOptionElement).hidden && o.getAttribute("value")).map((o) => o.getAttribute("value")),
-      );
+    // No Location yet: no Area is offered.
+    await expect.poll(async () => (await offered(page, AREA)).length).toBe(0);
 
-    // No Location yet: every area in the county is offered.
-    await expect.poll(async () => (await visibleAreas()).length).toBeGreaterThan(20);
+    await page.selectOption(LOCALITY, `${nairobi}|Karen`);
+    await expect.poll(async () => (await offered(page, AREA)).length).toBeGreaterThan(0);
+    expect((await offered(page, AREA)).every((v) => v.startsWith(`${nairobi}|Karen|`))).toBe(true);
+    expect(await offered(page, AREA)).toContain(`${nairobi}|Karen|Hardy`);
 
-    await page.selectOption("#shipping-kenya-locations-locality-047", "Karen");
-    await expect.poll(async () => (await visibleAreas()).every((v) => v?.startsWith("Karen|"))).toBe(true);
-    expect(await visibleAreas()).toContain("Karen|Hardy");
-
-    await page.selectOption(area, "Karen|Hardy");
-    await expect(page.locator(area)).toHaveValue("Karen|Hardy");
+    await page.selectOption(AREA, `${nairobi}|Karen|Hardy`);
+    await expect(page.locator(AREA)).toHaveValue(`${nairobi}|Karen|Hardy`);
 
     // Another Location: the old Area no longer fits, so it is cleared and its Areas replace the list.
-    const other = await page.$$eval("#shipping-kenya-locations-locality-047 option", (o) =>
-      o.map((x) => x.getAttribute("value") ?? "").find((v) => v && v !== "Karen"),
-    );
-    await page.selectOption("#shipping-kenya-locations-locality-047", other!);
-    await expect(page.locator(area)).toHaveValue("");
-    await expect.poll(async () => (await visibleAreas()).every((v) => v?.startsWith(`${other}|`))).toBe(true);
+    const other = (await offered(page, LOCALITY)).find((v) => v !== `${nairobi}|Karen`)!;
+    await page.selectOption(LOCALITY, other);
+    await expect(page.locator(AREA)).toHaveValue("");
+    await expect.poll(async () => (await offered(page, AREA)).every((v) => v.startsWith(`${other}|`))).toBe(true);
   });
 
   test("prices delivery by the most specific place", async ({ page }) => {
@@ -77,10 +83,10 @@ test.describe("Checkout block", () => {
     await chooseCounty(page, "Nairobi");
     await expectDelivery(page, "300.00"); // county rule
 
-    await page.selectOption("#shipping-kenya-locations-locality-047", "Karen");
+    await page.selectOption(LOCALITY, `${await page.inputValue("#shipping-state")}|Karen`);
     await expectDelivery(page, "250.00"); // locality rule
 
-    await page.selectOption("#shipping-kenya-locations-area-047", "Karen|Hardy");
+    await page.selectOption(AREA, `${await page.inputValue("#shipping-state")}|Karen|Hardy`);
     await expectDelivery(page, /free/i); // area rule
 
     await chooseCounty(page, "Mombasa");
@@ -94,7 +100,14 @@ test.describe("Checkout block", () => {
     await fillContactAndAddress(page, "Lamu");
     await chooseCounty(page, "Lamu");
     await expect(page.locator(".wc-block-components-totals-shipping")).not.toContainText(/KSh/, { timeout: 40_000 });
-    await expect(page.getByRole("button", { name: /place order/i })).toBeDisabled();
+    // Newer WooCommerce disables the button with no delivery option; older ones leave it enabled
+    // and refuse the order. Either way, no order goes through.
+    const placeOrder = page.getByRole("button", { name: /place order/i });
+    if (await placeOrder.isEnabled()) {
+      await placeOrder.click();
+      await page.waitForTimeout(3_000);
+    }
+    await expect(page).toHaveURL(/\/checkout\/?$/);
   });
 
   test("blocks the order until a location is chosen", async ({ page }) => {
@@ -103,7 +116,7 @@ test.describe("Checkout block", () => {
     await expectDelivery(page, "300.00");
     await page.locator('input[value="cod"]').check();
     const placeOrder = page.getByRole("button", { name: /place order/i });
-    const location = page.locator("#shipping-kenya-locations-locality-047");
+    const location = page.locator(LOCALITY);
 
     // The block checkout can swallow a click while it re-renders after a payment or
     // shipping change. Clicking again is safe: validation stops the order each time.
@@ -120,8 +133,9 @@ test.describe("Checkout block", () => {
   test("places an order and shows the location on the confirmation and admin pages", async ({ page, browser }) => {
     await fillContactAndAddress(page, "Nairobi");
     await chooseCounty(page, "Nairobi");
-    await page.selectOption("#shipping-kenya-locations-locality-047", "Karen");
-    await page.selectOption("#shipping-kenya-locations-area-047", "Karen|Hardy");
+    const state = await page.inputValue("#shipping-state");
+    await page.selectOption(LOCALITY, `${state}|Karen`);
+    await page.selectOption(AREA, `${state}|Karen|Hardy`);
     await expectDelivery(page, /free/i);
     await page.locator('input[value="cod"]').check();
     await page.getByRole("button", { name: /place order/i }).click();
